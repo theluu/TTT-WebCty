@@ -58,6 +58,8 @@ class BlogController extends Controller
     public function show(string $slug): Response
     {
         $post = Post::visible()->where('slug', $slug)->with(['category', 'markets', 'cover', 'seo'])->firstOrFail();
+        $fallback = ! $post->isPublishedIn(app()->getLocale());
+        Present::localize($post);
 
         $related = Post::visible()
             ->whereKeyNot($post->id)
@@ -70,7 +72,7 @@ class BlogController extends Controller
         return Inertia::render('Blog/Show', [
             'post' => [...Present::post($post), 'body' => Html::clean($post->body), 'author' => $post->author_name],
             'related' => $related->map(fn (Post $p) => Present::post($p))->all(),
-            'fallback' => ! $post->isPublishedIn(app()->getLocale()),
+            'fallback' => $fallback,
             'seo' => app(SeoService::class)->for($post, fn ($l) => route('blog.show', ['locale' => $l, 'slug' => $slug]), [
                 'title' => $post->title.' | Thuan Thanh Tech',
                 'description' => $post->excerpt,

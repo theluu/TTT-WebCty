@@ -13,10 +13,25 @@ use App\Models\Product;
 use App\Models\Service;
 use App\Models\TeamMember;
 use App\Models\Technology;
+use Illuminate\Database\Eloquent\Model;
 
 /** Maps models to the plain arrays the Vue components consume (current app locale). */
 class Present
 {
+    /**
+     * Show a record's English text when its translation for the current locale is not approved
+     * (published_locales), even if draft text exists in that locale.
+     */
+    public static function localize(Model $model): Model
+    {
+        if (method_exists($model, 'isPublishedIn') && method_exists($model, 'setLocale')
+            && ! $model->isPublishedIn(app()->getLocale())) {
+            $model->setLocale(Locales::default());
+        }
+
+        return $model;
+    }
+
     public static function image(?Media $media): ?array
     {
         return $media?->toImage();
@@ -24,6 +39,7 @@ class Present
 
     public static function service(Service $s): array
     {
+        self::localize($s);
         return [
             'slug' => $s->slug,
             'title' => $s->title,
@@ -42,6 +58,7 @@ class Present
 
     public static function product(Product $p): array
     {
+        self::localize($p);
         return [
             'slug' => $p->slug,
             'anchor' => $p->anchor,
@@ -59,6 +76,7 @@ class Present
 
     public static function technology(Technology $t): array
     {
+        self::localize($t);
         return [
             'slug' => $t->slug,
             'name' => $t->name,
@@ -70,6 +88,7 @@ class Present
 
     public static function industry(Industry $i, int $index): array
     {
+        self::localize($i);
         return [
             'slug' => $i->slug,
             'name' => $i->name,
@@ -80,6 +99,7 @@ class Present
 
     public static function caseStudy(CaseStudy $c): array
     {
+        self::localize($c);
         return [
             'slug' => $c->slug,
             'title' => $c->title,
@@ -93,6 +113,7 @@ class Present
 
     public static function post(Post $p): array
     {
+        self::localize($p);
         return [
             'slug' => $p->slug,
             'title' => $p->title,
@@ -110,6 +131,7 @@ class Present
 
     public static function job(JobPosting $j): array
     {
+        self::localize($j);
         return [
             'id' => $j->id,
             'slug' => $j->slug,
@@ -126,6 +148,7 @@ class Present
 
     public static function teamMember(TeamMember $m): array
     {
+        self::localize($m);
         return [
             'name' => $m->name,
             'role' => $m->role,
@@ -137,11 +160,13 @@ class Present
 
     public static function office(Office $o): array
     {
+        self::localize($o);
         return ['name' => $o->name, 'city' => $o->city, 'address' => $o->address, 'description' => $o->description, 'phone' => $o->phone, 'email' => $o->email, 'map_url' => $o->map_url];
     }
 
     public static function faq(Faq $f): array
     {
+        self::localize($f);
         return ['question' => $f->question, 'answer' => $f->answer];
     }
 }

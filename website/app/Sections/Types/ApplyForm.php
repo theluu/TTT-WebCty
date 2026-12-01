@@ -5,6 +5,7 @@ namespace App\Sections\Types;
 use App\Sections\Field;
 use App\Sections\SectionType;
 use App\Models\JobPosting;
+use App\Support\Present;
 
 class ApplyForm extends SectionType
 {
@@ -29,6 +30,6 @@ class ApplyForm extends SectionType
 
     public function hydrate(array $data): array
     {
-        return [...$data, 'jobs' => JobPosting::visible()->ordered()->get(['id', 'title', 'slug'])->map(fn ($j) => ['id' => $j->id, 'title' => $j->title])->all()];
+        return [...$data, 'jobs' => JobPosting::visible()->ordered()->get()->map(fn ($j) => Present::localize($j))->map(fn ($j) => ['id' => $j->id, 'title' => $j->title])->all()];
     }
 }

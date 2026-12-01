@@ -22,11 +22,13 @@ class CareersController extends Controller
     public function show(string $slug): Response
     {
         $job = JobPosting::visible()->where('slug', $slug)->with('seo')->firstOrFail();
+        $fallback = ! $job->isPublishedIn(app()->getLocale());
+        Present::localize($job);
 
         return Inertia::render('Careers/Show', [
             'job' => [...Present::job($job), 'description' => Html::clean($job->description)],
             'apply' => $this->applySection(),
-            'fallback' => ! $job->isPublishedIn(app()->getLocale()),
+            'fallback' => $fallback,
             'seo' => app(SeoService::class)->for($job, fn ($l) => route('careers.show', ['locale' => $l, 'slug' => $slug]), [
                 'title' => $job->title.' | Careers at Thuan Thanh Tech',
                 'description' => $job->summary,

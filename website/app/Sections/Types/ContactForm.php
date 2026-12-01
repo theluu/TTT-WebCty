@@ -6,6 +6,7 @@ use App\Sections\Field;
 use App\Sections\SectionType;
 use App\Models\Service;
 use App\Models\Technology;
+use App\Support\Present;
 
 class ContactForm extends SectionType
 {
@@ -35,8 +36,8 @@ class ContactForm extends SectionType
     {
         return [
             ...$data,
-            'services' => Service::visible()->ordered()->get()->map(fn ($s) => ['slug' => $s->slug, 'title' => $s->short_title ?: $s->title])->all(),
-            'technologies' => Technology::visible()->ordered()->get()->map(fn ($t) => ['slug' => $t->slug, 'name' => $t->name])->all(),
+            'services' => Service::visible()->ordered()->get()->map(fn ($s) => Present::localize($s))->map(fn ($s) => ['slug' => $s->slug, 'title' => $s->short_title ?: $s->title])->all(),
+            'technologies' => Technology::visible()->ordered()->get()->map(fn ($t) => Present::localize($t))->map(fn ($t) => ['slug' => $t->slug, 'name' => $t->name])->all(),
         ];
     }
 }

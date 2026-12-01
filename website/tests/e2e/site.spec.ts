@@ -63,3 +63,15 @@ test('contact form shows validation without consent', async ({ page }) => {
     await page.click('button.submit');
     await expect(page.locator('.err')).toContainText('Privacy Policy');
 });
+
+test('hydrates the server-rendered DOM instead of re-rendering it', async ({ page }) => {
+    await page.addInitScript(() => {
+        document.addEventListener('readystatechange', () => {
+            if (document.readyState === 'interactive') (window as any).__ssrH1 = document.querySelector('h1');
+        });
+    });
+    await page.goto('/en');
+    await page.waitForLoadState('networkidle');
+    const same = await page.evaluate(() => (window as any).__ssrH1 !== null && (window as any).__ssrH1 === document.querySelector('h1'));
+    expect(same).toBe(true);
+});

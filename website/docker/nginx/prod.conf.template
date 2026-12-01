@@ -38,6 +38,9 @@ server {
     }
     location ^~ /storage/ {
         expires 30d;
+        # User uploads never run scripts, even if a dangerous file slips through.
+        add_header Content-Security-Policy "default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; sandbox" always;
+        add_header X-Content-Type-Options "nosniff" always;
         try_files $uri =404;
     }
     # CVs and other private files are never under public/; deny any attempt anyway.

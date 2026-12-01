@@ -79,10 +79,12 @@ class HandleInertiaRequests extends Middleware
     /** @return array<string, string> */
     private function translations(string $locale): array
     {
-        return Cache::rememberForever("translations.$locale", function () use ($locale) {
-            $path = lang_path("$locale.json");
+        $path = lang_path("$locale.json");
+        if (! File::exists($path)) {
+            return [];
+        }
 
-            return File::exists($path) ? File::json($path) : [];
-        });
+        // Keyed by file mtime so a deploy with edited language files takes effect immediately.
+        return Cache::rememberForever("translations.$locale.".File::lastModified($path), fn () => File::json($path));
     }
 }

@@ -31,11 +31,14 @@ class PageContentService
     /** @return array<int, array{id: int, type: string, props: array<string, mixed>}> */
     private function build(Page $page, string $locale): array
     {
+        // Draft translations stay hidden until the page's locale is approved (published_locales).
+        $dataLocale = $page->isPublishedIn($locale) ? $locale : Locales::default();
+
         return $page->sections
             ->filter(fn (PageSection $s) => $s->is_active && SectionRegistry::has($s->type))
-            ->map(function (PageSection $s) use ($locale) {
+            ->map(function (PageSection $s) use ($dataLocale) {
                 $type = SectionRegistry::get($s->type);
-                $data = $s->getTranslation('data', $locale, false) ?: $s->getTranslation('data', Locales::default(), false);
+                $data = $s->getTranslation('data', $dataLocale, false) ?: $s->getTranslation('data', Locales::default(), false);
                 $props = $type->hydrate(is_array($data) ? $data : []);
 
                 return $type->isEmpty($props) ? null : ['id' => $s->id, 'type' => $s->type, 'props' => $props];

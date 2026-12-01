@@ -19,11 +19,13 @@ class ServicesController extends Controller
     public function show(string $slug): Response
     {
         $service = Service::visible()->where('slug', $slug)->with('seo')->firstOrFail();
+        $fallback = ! $service->isPublishedIn(app()->getLocale());
+        Present::localize($service);
 
         return Inertia::render('Services/Show', [
             'service' => [...Present::service($service), 'body' => Html::clean($service->body), 'highlights' => array_values((array) $service->highlights)],
             'others' => Service::visible()->ordered()->whereKeyNot($service->id)->get()->map(fn ($s) => Present::service($s))->all(),
-            'fallback' => ! $service->isPublishedIn(app()->getLocale()),
+            'fallback' => $fallback,
             'seo' => app(SeoService::class)->for($service, fn ($l) => route('services.show', ['locale' => $l, 'slug' => $slug]), [
                 'title' => $service->title.' | Thuan Thanh Tech',
                 'description' => $service->excerpt ?: $service->summary,
