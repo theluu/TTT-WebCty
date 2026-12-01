@@ -1,8 +1,11 @@
 <?php
 
+use Database\Seeders\PageSeeder;
 use App\Models\Menu;
 use App\Models\Setting;
 use Inertia\Testing\AssertableInertia as Assert;
+
+beforeEach(fn () => $this->seed(PageSeeder::class));
 
 it('shares locale, alternates and localized route URLs', function () {
     $this->get('/vi/about-us')->assertInertia(fn (Assert $page) => $page
@@ -48,4 +51,15 @@ it('loads UI translations for the locale', function () {
     $this->get('/vi/contact')->assertInertia(fn (Assert $page) => $page
         ->where('translations.Get a Proposal', 'Nhận đề xuất')
         ->etc());
+});
+
+it('serves menus from a serializing cache store (Laravel 13 blocks object unserialize)', function () {
+    config(['cache.default' => 'file']);
+    \Illuminate\Support\Facades\Cache::flush();
+    $menu = Menu::create(['key' => 'header', 'name' => 'Header']);
+    $menu->items()->create(['label' => ['en' => 'Careers'], 'route_name' => 'careers.index', 'sort_order' => 1]);
+
+    $this->get('/en/careers')->assertOk();
+    $this->get('/en/careers')->assertOk()->assertInertia(fn (Assert $page) => $page->where('menus.header.0.label', 'Careers')->etc());
+    \Illuminate\Support\Facades\Cache::flush();
 });

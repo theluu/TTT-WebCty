@@ -2,13 +2,12 @@
 
 namespace App\Http\Controllers;
 
-use Inertia\Inertia;
 use Inertia\Response;
 
 class ContactController extends Controller
 {
     public function show(): Response
     {
-        return Inertia::render('Contact');
+        return $this->renderPage('contact', 'contact');
     }
 }

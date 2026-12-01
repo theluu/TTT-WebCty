@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\Menu;
 use App\Models\MenuItem;
+use App\Support\Locales;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Route;
 
@@ -15,13 +16,25 @@ class MenuService
     /** @return array{header: array<int, array<string, mixed>>, footer: array<int, array<string, mixed>>} */
     public function forCurrentRequest(?string $currentRoute): array
     {
-        $menus = Cache::rememberForever('menus.all', fn () => Menu::with(['items' => fn ($q) => $q->where('is_active', true)->whereNull('parent_id')])->get()->keyBy('key'));
+        // Cached as plain arrays: Laravel 13 refuses to unserialize objects from the cache by default.
+        $menus = collect(Cache::rememberForever('menus.all', fn () => Menu::with(['items' => fn ($q) => $q->where('is_active', true)->whereNull('parent_id')])
+            ->get()
+            ->mapWithKeys(fn (Menu $m) => [$m->key => [
+                'name' => $m->name,
+                'items' => $m->items->map(fn (MenuItem $i) => [
+                    'label' => $i->getTranslations('label'),
+                    'route_name' => $i->route_name,
+                    'url' => $i->url,
+                    'new_tab' => $i->open_in_new_tab,
+                ])->all(),
+            ]])
+            ->all()));
 
         $header = $this->items($menus->get('header'), $currentRoute);
         $footer = collect(self::FOOTER)
             ->map(fn ($key) => $menus->get($key))
             ->filter()
-            ->map(fn (Menu $m) => ['label' => __($m->name), 'items' => $this->items($m, $currentRoute)])
+            ->map(fn (array $m) => ['label' => __($m['name']), 'items' => $this->items($m, $currentRoute)])
             ->values()
             ->all();
 
@@ -34,34 +47,32 @@ class MenuService
     }
 
     /** @return array<int, array<string, mixed>> */
-    private function items(?Menu $menu, ?string $currentRoute): array
+    private function items(?array $menu, ?string $currentRoute): array
     {
         if (! $menu) {
             return [];
         }
+        $locale = app()->getLocale();
 
-        return $menu->items
-            ->map(fn (MenuItem $i) => [
-                'label' => $i->label,
-                'href' => $this->href($i),
-                'external' => $i->route_name === null,
-                'new_tab' => $i->open_in_new_tab,
-                'active' => $i->route_name !== null && $this->isActive($i->route_name, $currentRoute),
-            ])
-            ->values()
-            ->all();
+        return array_map(fn (array $i) => [
+            'label' => $i['label'][$locale] ?? $i['label'][Locales::default()] ?? '',
+            'href' => $this->href($i),
+            'external' => $i['route_name'] === null,
+            'new_tab' => $i['new_tab'],
+            'active' => $i['route_name'] !== null && $this->isActive($i['route_name'], $currentRoute),
+        ], $menu['items']);
     }
 
-    private function href(MenuItem $i): string
+    private function href(array $i): string
     {
-        if ($i->route_name) {
-            [$name, $hash] = array_pad(explode('#', $i->route_name, 2), 2, null);
+        if ($i['route_name']) {
+            [$name, $hash] = array_pad(explode('#', $i['route_name'], 2), 2, null);
             if (Route::has($name)) {
                 return route($name).($hash ? '#'.$hash : '');
             }
         }
 
-        return $i->url ?: '#';
+        return $i['url'] ?: '#';
     }
 
     private function isActive(string $itemRoute, ?string $current): bool

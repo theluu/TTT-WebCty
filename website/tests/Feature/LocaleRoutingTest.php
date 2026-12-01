@@ -1,6 +1,9 @@
 <?php
 
+use Database\Seeders\PageSeeder;
 use App\Models\Language;
+
+beforeEach(fn () => $this->seed(PageSeeder::class));
 
 it('redirects the bare root to the default locale with 301', function () {
     $this->get('/')->assertStatus(301)->assertRedirect('/en');
