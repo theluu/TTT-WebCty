@@ -2,7 +2,11 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\Office;
 use App\Models\Page;
+use App\Models\Product;
+use App\Support\ContentCache;
+use App\Support\Present;
 use App\Models\Setting;
 use App\Services\MenuService;
 use App\Support\Locales;
@@ -17,7 +21,7 @@ class HandleInertiaRequests extends Middleware
     protected $rootView = 'app';
 
     /** Settings that may be exposed to the browser. */
-    public const PUBLIC_SETTINGS = ['email', 'phone', 'linkedin_url', 'business_hours', 'legal_name', 'address'];
+    public const PUBLIC_SETTINGS = ['email', 'phone', 'hotline', 'linkedin_url', 'facebook_url', 'youtube_url', 'business_hours', 'legal_name', 'address'];
 
     /** Named routes the frontend links to (resolved in the current locale). */
     public const LINKABLE_ROUTES = [
@@ -46,6 +50,10 @@ class HandleInertiaRequests extends Middleware
             'menus' => fn () => app(MenuService::class)->forCurrentRequest($routeName),
             'settings' => fn () => array_intersect_key(Setting::allCached(), array_flip(self::PUBLIC_SETTINGS)),
             'translations' => fn () => $this->translations(app()->getLocale()),
+            'footer' => fn () => ContentCache::remember('footer.'.app()->getLocale(), fn () => [
+                'offices' => Office::visible()->ordered()->get()->map(fn ($o) => Present::office($o))->all(),
+                'products' => Product::visible()->ordered()->get()->map(fn ($p) => ['title' => Present::localize($p)->title, 'url' => route('products.show', ['slug' => $p->slug])])->all(),
+            ]),
             'flash' => fn () => ['status' => $request->session()->get('status')],
         ];
     }

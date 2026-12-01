@@ -19,9 +19,8 @@ trait Publishable
             if ($model->status === ContentStatus::Published && $model->published_at === null) {
                 $model->published_at = now();
             }
-            $locales = $model->published_locales ?? [];
-            if (! in_array(Locales::default(), $locales, true)) {
-                $model->published_locales = array_values(array_unique([Locales::default(), ...$locales]));
+            if (empty($model->published_locales)) {
+                $model->published_locales = [Locales::default()];
             }
         });
     }
@@ -49,12 +48,30 @@ trait Publishable
             && $this->published_at->lte(now());
     }
 
+    /** Approved locales; records without a list count as English-only. */
+    public function publishedLocales(): array
+    {
+        return $this->published_locales ?: [Locales::default()];
+    }
+
     public function isPublishedIn(string $locale): bool
     {
-        if (! $this->isVisible()) {
-            return false;
-        }
+        return $this->isVisible() && in_array($locale, $this->publishedLocales(), true);
+    }
 
-        return $locale === Locales::default() || in_array($locale, $this->published_locales ?? [], true);
+    /** Content can be shown in this locale: approved translation, or the English fallback. */
+    public function isAvailableIn(string $locale): bool
+    {
+        return $this->isPublishedIn($locale) || $this->isPublishedIn(Locales::default());
+    }
+
+    /** Records listable in a locale (own translation approved, or English fallback). */
+    public function scopeAvailableIn(Builder $query, string $locale): Builder
+    {
+        $column = $this->qualifyColumn('published_locales');
+
+        return $query->where(fn (Builder $q) => $q->whereJsonContains($column, $locale)
+            ->orWhereJsonContains($column, Locales::default())
+            ->orWhereNull($column));
     }
 }

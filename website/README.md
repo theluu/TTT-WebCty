@@ -28,6 +28,7 @@ docker compose up -d --build
 docker compose exec app composer install
 docker compose exec app php artisan key:generate
 docker compose exec app php artisan migrate --seed
+docker compose exec app php artisan db:seed --class=LegacyContentSeeder   # nội dung chuyển từ site cũ
 docker compose exec app php artisan storage:link
 docker compose exec app php artisan app:create-admin you@company.com --name="Tên bạn"
 npm ci && npm run build          # build JS/CSS + SSR bundle
@@ -46,6 +47,14 @@ composer install && npm ci && npm run build
 php artisan migrate --seed && php artisan storage:link
 php artisan serve & php artisan inertia:start-ssr & php artisan queue:work
 ```
+
+## Nội dung chuyển từ site cũ (thuanthanhtech.com)
+
+`LegacyContentSeeder` nhập dữ liệu đã được trích xuất sẵn trong `database/seeders/data/legacy` (không tải lại từ server cũ):
+36 bài viết tiếng Việt (31 xuất bản, 5 tin báo chí để Nháp), 13 tin tuyển dụng cũ (Nháp), 3 dự án (ETC, Banking, Promotion),
+Tầm nhìn – Sứ mệnh – Giá trị cốt lõi (trang About), hotline, Facebook, YouTube, địa chỉ văn phòng tiếng Việt và bản tiếng Việt của trang Blog.
+URL cũ (`/tin-tuc/...`, `/loai-tin/...`, `/tuyen-dung/...`, `/lienhe`) được 301 sang trang mới tương ứng dưới `/vi`.
+Ngày đăng bài là ước tính theo ngày upload ảnh trên site cũ (site cũ không hiển thị ngày).
 
 ## Kiểm thử
 
@@ -73,6 +82,7 @@ Yêu cầu: máy chủ Linux có Docker, domain trỏ về IP máy chủ, SMTP.
    docker compose -f compose.prod.yaml up -d --build
    docker compose -f compose.prod.yaml exec app php artisan key:generate --force   # chỉ lần đầu
    docker compose -f compose.prod.yaml exec app php artisan migrate --force --seed
+   docker compose -f compose.prod.yaml exec app php artisan db:seed --class=LegacyContentSeeder --force
    docker compose -f compose.prod.yaml exec app php artisan storage:link
    docker compose -f compose.prod.yaml exec app php artisan app:create-admin admin@<domain> --name="Super Admin"
    docker compose -f compose.prod.yaml exec app php artisan optimize

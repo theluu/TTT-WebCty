@@ -34,6 +34,7 @@ class SectionRegistry
         Types\Newsletter::class,
         Types\ContactForm::class,
         Types\RichText::class,
+        Types\Values::class,
     ];
 
     /** @var array<string, SectionType>|null */

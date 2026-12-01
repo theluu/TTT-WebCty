@@ -33,7 +33,7 @@ class Settings extends Page
     protected static ?string $slug = 'settings';
 
     /** Keys editable here; values are stored as JSON in the settings table. */
-    public const KEYS = ['legal_name', 'address', 'email', 'phone', 'linkedin_url', 'business_hours', 'notify_sales_email', 'notify_hr_email', 'seo_default_title', 'seo_default_description'];
+    public const KEYS = ['legal_name', 'address', 'email', 'phone', 'hotline', 'linkedin_url', 'facebook_url', 'youtube_url', 'business_hours', 'notify_sales_email', 'notify_hr_email', 'seo_default_title', 'seo_default_description'];
 
     /** @var array<string, mixed> */
     public ?array $data = [];
@@ -58,7 +58,10 @@ class Settings extends Page
                     TextInput::make('address')->label('Địa chỉ trụ sở')->maxLength(255),
                     TextInput::make('email')->label('Email liên hệ')->email(),
                     TextInput::make('phone')->label('Điện thoại')->maxLength(40),
+                    TextInput::make('hotline')->label('Hotline')->maxLength(40),
                     TextInput::make('linkedin_url')->label('LinkedIn')->url(),
+                    TextInput::make('facebook_url')->label('Facebook')->url(),
+                    TextInput::make('youtube_url')->label('YouTube')->url(),
                     TextInput::make('business_hours')->label('Giờ làm việc & múi giờ')->maxLength(120)->helperText('Để trống để ẩn trên trang Liên hệ.'),
                 ])->columns(2),
                 Section::make('Email nhận thông báo')->schema([

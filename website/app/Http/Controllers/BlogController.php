@@ -26,11 +26,12 @@ class BlogController extends Controller
         ];
         $filtered = array_filter($filters) !== [];
 
+        $locale = app()->getLocale();
         $featured = ! $filtered && (int) $request->query('page', 1) === 1
-            ? Post::visible()->where('is_featured', true)->with(['category', 'markets', 'cover'])->latest('published_at')->first()
+            ? Post::visible()->availableIn($locale)->where('is_featured', true)->with(['category', 'markets', 'cover'])->latest('published_at')->first()
             : null;
 
-        $posts = Post::visible()
+        $posts = Post::visible()->availableIn($locale)
             ->with(['category', 'markets', 'cover'])
             ->when($featured, fn (Builder $q) => $q->whereKeyNot($featured->id))
             ->when($filters['category'], fn (Builder $q, $slug) => $q->whereHas('category', fn ($c) => $c->where('slug', $slug)))
@@ -48,8 +49,10 @@ class BlogController extends Controller
             'blog' => [
                 'featured' => $featured ? Present::post($featured) : null,
                 'posts' => $posts,
-                'categories' => Category::visible()->ordered()->get()->map(fn ($c) => ['slug' => $c->slug, 'name' => $c->name])->all(),
-                'markets' => Market::visible()->ordered()->get()->map(fn ($m) => ['slug' => $m->slug, 'name' => $m->name])->all(),
+                'categories' => Category::visible()->ordered()
+                    ->whereHas('posts', fn (Builder $q) => $q->visible()->availableIn($locale))->get()->map(fn ($c) => ['slug' => $c->slug, 'name' => $c->name])->all(),
+                'markets' => Market::visible()->ordered()
+                    ->whereHas('posts', fn (Builder $q) => $q->visible()->availableIn($locale))->get()->map(fn ($m) => ['slug' => $m->slug, 'name' => $m->name])->all(),
                 'filters' => $filters,
             ],
         ]);
@@ -58,10 +61,11 @@ class BlogController extends Controller
     public function show(string $slug): Response
     {
         $post = Post::visible()->where('slug', $slug)->with(['category', 'markets', 'cover', 'seo'])->firstOrFail();
+        $this->ensureAvailable($post);
         $fallback = ! $post->isPublishedIn(app()->getLocale());
         Present::localize($post);
 
-        $related = Post::visible()
+        $related = Post::visible()->availableIn(app()->getLocale())
             ->whereKeyNot($post->id)
             ->when($post->category_id, fn (Builder $q) => $q->where('category_id', $post->category_id))
             ->with(['category', 'markets', 'cover'])

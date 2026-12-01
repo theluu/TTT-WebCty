@@ -10,6 +10,12 @@ use Inertia\Response;
 
 abstract class Controller
 {
+    /** 404 unless the record has content for the current locale (approved translation or English fallback). */
+    protected function ensureAvailable(\Illuminate\Database\Eloquent\Model $model): void
+    {
+        abort_unless($model->isAvailableIn(app()->getLocale()), 404);
+    }
+
     /** Render one of the CMS pages (sections) with its SEO data. */
     protected function renderPage(string $key, string $routeName, array $extra = [], array $seoOverrides = []): Response
     {

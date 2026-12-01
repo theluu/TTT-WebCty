@@ -16,7 +16,9 @@ Người dùng không có vai trò sẽ không vào được trang quản trị.
 ## 2. Ngôn ngữ và bản dịch
 
 - Ô chọn ngôn ngữ ở góc phải mỗi màn hình sửa (English / Tiếng Việt / 日本語 / 한국어) quyết định bạn đang sửa bản dịch nào. Các trường không dịch (slug, ảnh, thứ tự…) dùng chung.
-- Bản tiếng Anh luôn hiển thị. Một ngôn ngữ khác chỉ được Google index khi bạn tích nó ở mục **"Bản dịch đã duyệt (được index)"**. Nếu chưa tích, trang `/vi/...` vẫn hiển thị nhưng dùng nội dung tiếng Anh và có `noindex`.
+- Mục **"Ngôn ngữ đã duyệt"** quyết định nội dung xuất hiện ở đâu:
+  - Có tích **English**: nội dung xuất hiện ở mọi ngôn ngữ; ngôn ngữ chưa tích hiển thị bản tiếng Anh (có `noindex`).
+  - Không tích English (ví dụ bài chỉ có tiếng Việt): nội dung **chỉ** xuất hiện ở các ngôn ngữ đã tích, ví dụ chỉ ở `/vi/blog`.
 - Quy trình gợi ý: dịch xong → kiểm tra trên website → tích ngôn ngữ đó → Lưu.
 - Nhãn giao diện cố định (nút, menu phụ…) nằm trong `lang/vi.json`, `lang/ja.json`, `lang/ko.json` (bản nháp do đội kỹ thuật dịch, cần công ty duyệt).
 
@@ -44,12 +46,14 @@ Nội dung → **Trang** → chọn trang (home, services, about, careers, blog,
 ## 5. Blog
 
 - **Bài viết**: tiêu đề, slug (đường dẫn), tóm tắt, nội dung (trình soạn thảo), chủ đề, thị trường, tác giả, ảnh bìa, phút đọc.
-- 11 bài từ lịch SEO đang ở dạng Nháp và chưa có nội dung. Viết nội dung, kiểm tra nguồn và tác giả rồi mới xuất bản.
+- 36 bài tiếng Việt chuyển từ site cũ (chỉ hiện ở `/vi/blog`). 5 bài tin báo chí (Apple, Bitcoin, Elon Musk, start-up, bình chọn CTO) để Nháp: nên kiểm tra bản quyền trước khi xuất bản.
+- 11 bài tiếng Anh từ lịch SEO đang ở dạng Nháp và chưa có nội dung. Viết nội dung, kiểm tra nguồn và tác giả rồi mới xuất bản.
 - **Chủ đề / Thị trường** dùng cho bộ lọc trên trang Blog.
 - **Người đăng ký bản tin**: danh sách email (kèm ngôn ngữ, thời điểm đồng ý). Có thể đánh dấu hủy đăng ký.
 
 ## 6. Tuyển dụng (HR)
 
+- 13 tin tuyển dụng cũ từ site trước được nhập ở dạng **Nháp**: cập nhật mô tả, hạn nộp rồi mới xuất bản.
 - **Việc làm**: tạo vị trí, mô tả, địa điểm, hình thức, hạn nộp. Quá hạn nộp thì vị trí tự ẩn khỏi website và sitemap.
 - **Hồ sơ ứng viên**: xem thông tin, đổi trạng thái (Mới → Đang xem xét → Phỏng vấn → …), ghi chú nội bộ, bấm **Tải CV**. CV không được gửi qua email để bảo vệ dữ liệu cá nhân.
 - Email báo hồ sơ mới được gửi tới địa chỉ trong Cài đặt › "HR (form ứng tuyển)".

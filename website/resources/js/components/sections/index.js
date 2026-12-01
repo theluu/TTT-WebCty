@@ -24,6 +24,7 @@ import Team from './Team.vue';
 import TechMarquee from './TechMarquee.vue';
 import Technologies from './Technologies.vue';
 import ValueProp from './ValueProp.vue';
+import Values from './Values.vue';
 
 /** Section type key (App\\Sections\\Types) → Vue component. */
 export const sectionComponents = {
@@ -53,4 +54,5 @@ export const sectionComponents = {
     newsletter: Newsletter,
     contact_form: ContactForm,
     rich_text: RichText,
+    values: Values,
 };

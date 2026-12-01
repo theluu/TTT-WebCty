@@ -22,6 +22,7 @@ class CareersController extends Controller
     public function show(string $slug): Response
     {
         $job = JobPosting::visible()->where('slug', $slug)->with('seo')->firstOrFail();
+        $this->ensureAvailable($job);
         $fallback = ! $job->isPublishedIn(app()->getLocale());
         Present::localize($job);
 

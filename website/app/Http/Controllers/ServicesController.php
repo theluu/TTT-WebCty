@@ -19,6 +19,7 @@ class ServicesController extends Controller
     public function show(string $slug): Response
     {
         $service = Service::visible()->where('slug', $slug)->with('seo')->firstOrFail();
+        $this->ensureAvailable($service);
         $fallback = ! $service->isPublishedIn(app()->getLocale());
         Present::localize($service);
 

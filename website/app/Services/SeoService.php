@@ -37,7 +37,7 @@ class SeoService
         $canonical = $seo?->canonical_url ?: ($isPublishedHere ? $urlFor($locale) : $urlFor(Locales::default()));
 
         $hreflang = $published->map(fn ($l) => ['hreflang' => config("locales.supported.$l.hreflang"), 'href' => $urlFor($l)])->values()->all();
-        if ($hreflang !== []) {
+        if ($hreflang !== [] && $published->contains(Locales::default())) {
             $hreflang[] = ['hreflang' => 'x-default', 'href' => $urlFor(Locales::default())];
         }
 

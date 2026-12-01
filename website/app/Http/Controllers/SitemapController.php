@@ -56,7 +56,9 @@ class SitemapController extends Controller
                     foreach ($locales as $alt) {
                         $out .= '    <xhtml:link rel="alternate" hreflang="'.config("locales.supported.$alt.hreflang").'" href="'.e($urlFor($alt)).'"/>'."\n";
                     }
-                    $out .= '    <xhtml:link rel="alternate" hreflang="x-default" href="'.e($urlFor(Locales::default())).'"/>'."\n";
+                    if (in_array(Locales::default(), $locales, true)) {
+                        $out .= '    <xhtml:link rel="alternate" hreflang="x-default" href="'.e($urlFor(Locales::default())).'"/>'."\n";
+                    }
                 }
                 $out .= "  </url>\n";
             }

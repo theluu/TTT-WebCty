@@ -26,8 +26,8 @@ class Fields
     public static function publishedLocales(): CheckboxList
     {
         return CheckboxList::make('published_locales')
-            ->label('Bản dịch đã duyệt (được index)')
-            ->helperText('Tiếng Anh luôn hiển thị. Ngôn ngữ khác chỉ được Google index khi được đánh dấu ở đây; nếu chưa, trang hiển thị bản tiếng Anh với noindex.')
+            ->label('Ngôn ngữ đã duyệt (hiển thị & được index)')
+            ->helperText('Chỉ ngôn ngữ được tích mới hiện bản dịch và được Google index. Nếu có tích English, các ngôn ngữ chưa tích sẽ hiện bản tiếng Anh (noindex). Nếu không tích English, nội dung chỉ xuất hiện ở các ngôn ngữ đã tích.')
             ->options(self::localeOptions())
             ->default(['en'])
             ->columns(4);

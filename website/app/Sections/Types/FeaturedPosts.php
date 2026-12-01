@@ -29,7 +29,7 @@ class FeaturedPosts extends SectionType
 
     public function hydrate(array $data): array
     {
-        $posts = Post::visible()->where('is_featured', true)->with(['category', 'markets', 'cover'])
+        $posts = Post::visible()->availableIn(app()->getLocale())->where('is_featured', true)->with(['category', 'markets', 'cover'])
             ->latest('published_at')->limit((int) ($data['limit'] ?? 2) ?: 2)->get();
 
         return [...$data, 'posts' => $posts->map(fn ($p) => Present::post($p))->all()];

@@ -25,7 +25,6 @@ trait Activatable
 
     public function isPublishedIn(string $locale): bool
     {
-        return $this->isVisible()
-            && ($locale === Locales::default() || in_array($locale, $this->published_locales ?? [], true));
+        return $this->isVisible() && in_array($locale, $this->published_locales ?: [Locales::default()], true);
     }
 }

@@ -14,6 +14,7 @@ class ProductsController extends Controller
     public function show(string $slug): Response
     {
         $product = Product::visible()->where('slug', $slug)->with('seo')->firstOrFail();
+        $this->ensureAvailable($product);
         $fallback = ! $product->isPublishedIn(app()->getLocale());
         Present::localize($product);
 
