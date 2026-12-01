@@ -13,6 +13,8 @@ export default defineConfig({
             template: { transformAssetUrls: { base: null, includeAbsolute: false } },
         }),
     ],
+    // Bundle all dependencies into bootstrap/ssr so the production image needs no node_modules.
+    ssr: { noExternal: true },
     server: {
         watch: { ignored: ['**/storage/framework/views/**'] },
     },

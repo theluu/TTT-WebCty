@@ -1,58 +1,98 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Website Thuan Thanh Tech (3T)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Website chính thức của Thuan Thanh Tech: Laravel 13 + Vue 3/Inertia SSR cho trang public, Filament 5 cho trang quản trị (`/admin`), MySQL 8.4, Redis, Docker.
 
-## About Laravel
+- Thiết kế: `../Design_V2/*.html` (theme sáng). Font Plus Jakarta Sans/Inter, chọn ngôn ngữ bằng dropdown.
+- Ngôn ngữ: EN (mặc định), VI, JA, KO. URL luôn có tiền tố: `/en/services`, `/vi/services`… URL không có tiền tố (kể cả `/`) được 301 về `/en/...`.
+- Spec & kế hoạch: `../docs/superpowers/specs`, `../docs/superpowers/plans`.
+- Hướng dẫn quản trị nội dung: [docs/HUONG_DAN_QUAN_TRI.md](docs/HUONG_DAN_QUAN_TRI.md).
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Kiến trúc nhanh
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+| Thư mục | Vai trò |
+|---|---|
+| `app/Http/Controllers` | Controller trang public (render Inertia), `Forms/*` cho 3 form |
+| `app/Sections` | Định nghĩa các loại section cố định (schema + validate + form admin) |
+| `app/Services` | `PageContentService` (section + cache), `SeoService` (meta, canonical, hreflang), `MenuService` |
+| `app/Policies`, `app/Support/Permissions.php` | Phân quyền theo vai trò (Super Admin, Marketing, HR, Sales) |
+| `app/Filament` | Trang quản trị |
+| `resources/js/components/sections` | Component Vue cho từng loại section |
+| `resources/css/app.css` | CSS gốc của Design V2 + phần bổ sung |
+| `database/seeders` | Nội dung ban đầu lấy từ HTML (nội dung chưa xác thực để Draft/ẩn) |
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
-
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Chạy local (Docker)
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+cp .env.example .env
+docker compose up -d --build
+docker compose exec app composer install
+docker compose exec app php artisan key:generate
+docker compose exec app php artisan migrate --seed
+docker compose exec app php artisan storage:link
+docker compose exec app php artisan app:create-admin you@company.com --name="Tên bạn"
+npm ci && npm run build          # build JS/CSS + SSR bundle
+docker compose restart ssr
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+- Website: http://localhost:8080/en · Admin: http://localhost:8080/admin · Mailpit (xem email thử): http://localhost:8025
+- Phát triển frontend: `npm run dev` (Vite HMR).
 
-## Contributing
+### Chạy local không cần Docker
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+PHP ≥ 8.4, Composer, Node 20+. Đặt `DB_CONNECTION=sqlite`, `QUEUE_CONNECTION=database`, `CACHE_STORE=database`, `SESSION_DRIVER=database`, `MAIL_MAILER=log` trong `.env`, rồi:
 
-## Code of Conduct
+```bash
+composer install && npm ci && npm run build
+php artisan migrate --seed && php artisan storage:link
+php artisan serve & php artisan inertia:start-ssr & php artisan queue:work
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Kiểm thử
 
-## Security Vulnerabilities
+```bash
+./vendor/bin/pest                       # 117 test: routes, locale, form, phân quyền, SEO, seeder, admin
+BASE_URL=http://localhost:8000 npx playwright test   # E2E desktop + mobile (site phải đang chạy)
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Triển khai production
 
-## License
+Yêu cầu: máy chủ Linux có Docker, domain trỏ về IP máy chủ, SMTP.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+1. **Chuẩn bị**: `git clone` repo, `cd website`, `cp .env.example .env` rồi sửa:
+   `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL=https://<domain>`, `SERVER_NAME=<domain>`, `SESSION_SECURE_COOKIE=true`,
+   mật khẩu DB mạnh (`DB_PASSWORD`, `DB_ROOT_PASSWORD`), SMTP (`MAIL_*`), `NOTIFY_SALES_EMAIL`, `NOTIFY_HR_EMAIL`, `LOG_LEVEL=warning`.
+   Không commit `.env`.
+2. **Chứng chỉ HTTPS lần đầu** (cổng 80 phải trống):
+   ```bash
+   docker compose -f compose.prod.yaml run --rm -p 80:80 --entrypoint certbot certbot \
+     certonly --standalone -d <domain> --email <email-quản-trị> --agree-tos --no-eff-email
+   ```
+   Sau đó container `certbot` tự gia hạn mỗi 12 giờ (reload nginx: `docker compose -f compose.prod.yaml exec nginx nginx -s reload`, nên đặt cron hằng tuần).
+3. **Khởi động**:
+   ```bash
+   docker compose -f compose.prod.yaml up -d --build
+   docker compose -f compose.prod.yaml exec app php artisan key:generate --force   # chỉ lần đầu
+   docker compose -f compose.prod.yaml exec app php artisan migrate --force --seed
+   docker compose -f compose.prod.yaml exec app php artisan storage:link
+   docker compose -f compose.prod.yaml exec app php artisan app:create-admin admin@<domain> --name="Super Admin"
+   docker compose -f compose.prod.yaml exec app php artisan optimize
+   ```
+4. **Cập nhật phiên bản**: `git pull && docker compose -f compose.prod.yaml up -d --build && docker compose -f compose.prod.yaml exec app php artisan migrate --force && docker compose -f compose.prod.yaml exec app php artisan optimize && docker compose -f compose.prod.yaml exec app php artisan queue:restart`.
+
+Các process chạy thường trực: `app` (PHP-FPM), `nginx` (TLS, HTTP/2, gzip), `ssr` (Node SSR), `queue` (gửi email, retry 5 lần), `scheduler` (backup, dọn dẹp), `mysql`, `redis`, `certbot`.
+
+### Backup & log
+
+- `php artisan app:backup` chạy tự động 02:00 mỗi ngày (scheduler): dump MySQL (gzip) + nén file upload (ảnh và CV) vào `storage/backups`, giữ 14 ngày.
+  **Bắt buộc** sao chép thư mục này ra ngoài máy chủ (rsync/S3), vì backup trên cùng máy không chống được sự cố ổ đĩa.
+- Khôi phục DB: `gunzip < db-YYYYMMDD-HHMMSS.sql.gz | docker compose -f compose.prod.yaml exec -T mysql mysql -u root -p<root-pass> <db>`; file: `tar -xzf files-....tar.gz -C storage/app`.
+- Log ứng dụng: `storage/logs/laravel-YYYY-MM-DD.log` (xoay vòng hằng ngày, giữ 14 ngày). Log container: giới hạn 20 MB × 5 file.
+- Giám sát: endpoint `/up` (200 khi ứng dụng sống). Nên gắn UptimeRobot/BetterStack vào `https://<domain>/up` và theo dõi `failed_jobs` (Admin > Bảng điều khiển hoặc `php artisan queue:failed`).
+
+## Bảo mật
+
+- Phân quyền ở backend bằng Policy (không chỉ ẩn menu). Ma trận vai trò ở `app/Support/Permissions.php`.
+- CV lưu ở disk `private` (`storage/app/private`), chỉ tải qua `/admin/job-applications/{id}/cv` khi có quyền; mỗi lần tải được ghi log.
+- Form public: validate server-side, honeypot + time-trap, giới hạn 5 lần/phút/IP, lưu thời điểm đồng ý xử lý dữ liệu.
+- Rich text được làm sạch (HTMLPurifier) khi lưu và khi hiển thị. CSRF mặc định của Laravel; header bảo mật + HSTS.
+- `robots.txt` chặn toàn bộ ở môi trường khác production.

@@ -29,3 +29,5 @@ Homestead.json
 Homestead.yaml
 Thumbs.db
 /bootstrap/ssr
+/test-results
+/playwright-report

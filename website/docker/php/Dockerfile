@@ -35,3 +35,10 @@ RUN composer dump-autoload --optimize --no-dev \
     && php artisan filament:assets \
     && chown -R www-data:www-data storage bootstrap/cache
 USER www-data
+
+# Nginx image with the compiled public assets (no shared volume => no stale assets after deploy)
+FROM nginx:1.27-alpine AS web
+# public/ from the prod stage: compiled Vite assets + published Filament assets
+COPY --from=prod /var/www/html/public /var/www/html/public
+RUN ln -s /var/www/html/storage/app/public /var/www/html/public/storage
+COPY docker/nginx/prod.conf.template /etc/nginx/templates/default.conf.template
