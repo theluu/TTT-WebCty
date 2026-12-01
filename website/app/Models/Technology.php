@@ -11,8 +11,15 @@ class Technology extends Model
 {
     use HasTranslations, Activatable, Ordered;
 
-    protected $fillable = ['slug', 'name', 'description', 'tags', 'icon', 'color', 'sort_order', 'is_active', 'published_locales'];
+    protected $fillable = ['slug', 'name', 'description', 'logos', 'color', 'sort_order', 'is_active', 'published_locales'];
 
     /** @var array<int, string> */
-    public array $translatable = ['name', 'description', 'tags'];
+    public array $translatable = ['name', 'description'];
+
+    protected function casts(): array
+    {
+        return [
+            'logos' => 'array',
+        ];
+    }
 }

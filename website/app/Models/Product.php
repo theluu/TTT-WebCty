@@ -12,10 +12,10 @@ class Product extends Model
 {
     use HasTranslations, Publishable, Ordered, HasSeo;
 
-    protected $fillable = ['slug', 'title', 'excerpt', 'body', 'highlights', 'icon', 'external_url', 'image_id', 'is_featured', 'sort_order', 'status', 'published_at', 'published_locales'];
+    protected $fillable = ['slug', 'anchor', 'title', 'tagline', 'excerpt', 'built_for', 'body', 'highlights', 'tags', 'visual', 'visual_label', 'external_url', 'image_id', 'is_featured', 'sort_order', 'status', 'published_at', 'published_locales'];
 
     /** @var array<int, string> */
-    public array $translatable = ['title', 'excerpt', 'body', 'highlights'];
+    public array $translatable = ['title', 'tagline', 'excerpt', 'built_for', 'body', 'highlights', 'tags', 'visual_label'];
 
     protected function casts(): array
     {
