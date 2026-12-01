@@ -15,8 +15,7 @@
         "predis/predis": "^3.8",
         "spatie/laravel-permission": "^8.5",
         "spatie/laravel-translatable": "^6.15",
-        "stevebauman/purify": "^6.3",
-        "tightenco/ziggy": "^2.7"
+        "stevebauman/purify": "^6.3"
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",

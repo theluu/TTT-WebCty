@@ -4,6 +4,9 @@ use App\Http\Controllers\AboutController;
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\CareersController;
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\Forms\ContactLeadController;
+use App\Http\Controllers\Forms\JobApplicationController;
+use App\Http\Controllers\Forms\SubscribeController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LocaleRedirectController;
 use App\Http\Controllers\PrivacyController;
@@ -30,6 +33,12 @@ Route::prefix('{locale}')
         Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show');
         Route::get('/contact', [ContactController::class, 'show'])->name('contact');
         Route::get('/privacy-policy', PrivacyController::class)->name('privacy');
+
+        Route::middleware('throttle:forms')->group(function () {
+            Route::post('/forms/contact', ContactLeadController::class)->name('forms.contact');
+            Route::post('/forms/apply', JobApplicationController::class)->name('forms.apply');
+            Route::post('/forms/subscribe', SubscribeController::class)->name('forms.subscribe');
+        });
     });
 
 // Any other unprefixed GET URL: 301 to the default-locale version when that route exists.
