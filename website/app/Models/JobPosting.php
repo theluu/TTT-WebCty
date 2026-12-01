@@ -27,6 +27,22 @@ class JobPosting extends Model
         ];
     }
 
+    /** Published and not past its closing date. */
+    public function scopeVisible(\Illuminate\Database\Eloquent\Builder $query): \Illuminate\Database\Eloquent\Builder
+    {
+        return $query->where('status', \App\Enums\ContentStatus::Published)
+            ->whereNotNull('published_at')
+            ->where('published_at', '<=', now())
+            ->where(fn ($q) => $q->whereNull('closes_at')->orWhereDate('closes_at', '>=', now()->toDateString()));
+    }
+
+    public function isVisible(): bool
+    {
+        return $this->status === \App\Enums\ContentStatus::Published
+            && $this->published_at?->lte(now())
+            && ($this->closes_at === null || $this->closes_at->endOfDay()->gte(now()));
+    }
+
     public function applications(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         return $this->hasMany(JobApplication::class, 'job_id');

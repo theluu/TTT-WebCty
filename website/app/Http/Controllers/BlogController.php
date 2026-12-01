@@ -5,9 +5,12 @@ namespace App\Http\Controllers;
 use App\Models\Category;
 use App\Models\Market;
 use App\Models\Post;
+use App\Services\SeoService;
+use App\Support\Html;
 use App\Support\Present;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
+use Inertia\Inertia;
 use Inertia\Response;
 
 class BlogController extends Controller
@@ -54,7 +57,39 @@ class BlogController extends Controller
 
     public function show(string $slug): Response
     {
-        abort(404);
+        $post = Post::visible()->where('slug', $slug)->with(['category', 'markets', 'cover', 'seo'])->firstOrFail();
+
+        $related = Post::visible()
+            ->whereKeyNot($post->id)
+            ->when($post->category_id, fn (Builder $q) => $q->where('category_id', $post->category_id))
+            ->with(['category', 'markets', 'cover'])
+            ->latest('published_at')
+            ->limit(3)
+            ->get();
+
+        return Inertia::render('Blog/Show', [
+            'post' => [...Present::post($post), 'body' => Html::clean($post->body), 'author' => $post->author_name],
+            'related' => $related->map(fn (Post $p) => Present::post($p))->all(),
+            'fallback' => ! $post->isPublishedIn(app()->getLocale()),
+            'seo' => app(SeoService::class)->for($post, fn ($l) => route('blog.show', ['locale' => $l, 'slug' => $slug]), [
+                'title' => $post->title.' | Thuan Thanh Tech',
+                'description' => $post->excerpt,
+                'og_type' => 'article',
+                'image' => $post->cover?->url,
+                'jsonld' => array_filter([
+                    '@context' => 'https://schema.org',
+                    '@type' => 'BlogPosting',
+                    'headline' => $post->title,
+                    'description' => $post->excerpt,
+                    'datePublished' => $post->published_at?->toIso8601String(),
+                    'dateModified' => $post->updated_at?->toIso8601String(),
+                    'image' => $post->cover ? url($post->cover->url) : null,
+                    'author' => $post->author_name ? ['@type' => 'Person', 'name' => $post->author_name] : ['@type' => 'Organization', 'name' => 'Thuan Thanh Tech'],
+                    'publisher' => ['@type' => 'Organization', 'name' => 'Thuan Thanh Tech', 'logo' => ['@type' => 'ImageObject', 'url' => url('/images/logo-3t.png')]],
+                    'mainEntityOfPage' => route('blog.show', ['slug' => $slug]),
+                ]),
+            ]),
+        ]);
     }
 
     private function slug(mixed $value): ?string
