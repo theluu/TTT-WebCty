@@ -9,7 +9,7 @@ use Spatie\Translatable\HasTranslations;
 
 class Office extends Model
 {
-    use HasTranslations, Activatable, Ordered;
+    use HasTranslations, Activatable, Ordered, \App\Models\Concerns\FlushesContentCache;
 
     protected $fillable = ['name', 'city', 'address', 'description', 'phone', 'email', 'map_url', 'sort_order', 'is_active', 'published_locales'];
 

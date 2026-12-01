@@ -7,7 +7,7 @@ use Spatie\Translatable\HasTranslations;
 
 class PageSection extends Model
 {
-    use HasTranslations;
+    use HasTranslations, \App\Models\Concerns\FlushesContentCache;
 
     protected $fillable = ['page_id', 'type', 'anchor', 'data', 'sort_order', 'is_active'];
 

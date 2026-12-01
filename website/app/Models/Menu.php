@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class Menu extends Model
 {
+    use \App\Models\Concerns\FlushesContentCache;
+
     protected static function booted(): void
     {
         static::saved(fn () => \App\Services\MenuService::flush());

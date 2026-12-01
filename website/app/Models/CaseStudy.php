@@ -10,7 +10,7 @@ use Spatie\Translatable\HasTranslations;
 
 class CaseStudy extends Model
 {
-    use HasTranslations, Publishable, Ordered, HasSeo, \App\Models\Concerns\SanitizesHtml;
+    use HasTranslations, Publishable, Ordered, HasSeo, \App\Models\Concerns\SanitizesHtml, \App\Models\Concerns\FlushesContentCache;
 
     /** @var array<int, string> */
     protected array $sanitize = ['body'];

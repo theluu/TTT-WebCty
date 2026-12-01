@@ -9,7 +9,7 @@ use Spatie\Translatable\HasTranslations;
 
 class Post extends Model
 {
-    use HasTranslations, Publishable, HasSeo, \App\Models\Concerns\SanitizesHtml;
+    use HasTranslations, Publishable, HasSeo, \App\Models\Concerns\SanitizesHtml, \App\Models\Concerns\FlushesContentCache;
 
     /** @var array<int, string> */
     protected array $sanitize = ['body'];

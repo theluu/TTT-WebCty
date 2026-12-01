@@ -9,7 +9,7 @@ use Spatie\Translatable\HasTranslations;
 
 class Faq extends Model
 {
-    use HasTranslations, Activatable, Ordered;
+    use HasTranslations, Activatable, Ordered, \App\Models\Concerns\FlushesContentCache;
 
     protected $fillable = ['group', 'question', 'answer', 'sort_order', 'is_active', 'published_locales'];
 

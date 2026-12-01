@@ -12,12 +12,16 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LocaleRedirectController;
 use App\Http\Controllers\PrivacyController;
 use App\Http\Controllers\ProductsController;
+use App\Http\Controllers\RobotsController;
 use App\Http\Controllers\ServicesController;
+use App\Http\Controllers\SitemapController;
 use App\Http\Middleware\SetLocale;
 use App\Support\Locales;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', fn () => redirect('/'.Locales::default(), 301));
+Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
+Route::get('/robots.txt', RobotsController::class)->name('robots');
 
 // Admin-only file download (outside Filament so it can stream; same auth guard).
 Route::get('/admin/job-applications/{application}/cv', CvDownloadController::class)

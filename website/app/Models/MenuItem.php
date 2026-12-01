@@ -7,7 +7,7 @@ use Spatie\Translatable\HasTranslations;
 
 class MenuItem extends Model
 {
-    use HasTranslations;
+    use HasTranslations, \App\Models\Concerns\FlushesContentCache;
 
     protected static function booted(): void
     {

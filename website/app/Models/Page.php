@@ -9,7 +9,7 @@ use Spatie\Translatable\HasTranslations;
 
 class Page extends Model
 {
-    use HasTranslations, Publishable, HasSeo;
+    use HasTranslations, Publishable, HasSeo, \App\Models\Concerns\FlushesContentCache;
 
     protected $fillable = ['key', 'title', 'status', 'published_at', 'published_locales'];
 

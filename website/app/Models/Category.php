@@ -9,7 +9,7 @@ use Spatie\Translatable\HasTranslations;
 
 class Category extends Model
 {
-    use HasTranslations, Activatable, Ordered;
+    use HasTranslations, Activatable, Ordered, \App\Models\Concerns\FlushesContentCache;
 
     protected $fillable = ['slug', 'name', 'sort_order', 'is_active', 'published_locales'];
 

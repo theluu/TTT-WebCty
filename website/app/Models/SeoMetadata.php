@@ -7,7 +7,7 @@ use Spatie\Translatable\HasTranslations;
 
 class SeoMetadata extends Model
 {
-    use HasTranslations;
+    use HasTranslations, \App\Models\Concerns\FlushesContentCache;
 
     protected $table = 'seo_metadata';
 

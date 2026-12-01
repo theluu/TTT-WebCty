@@ -7,6 +7,8 @@ use Illuminate\Support\Facades\Cache;
 
 class Setting extends Model
 {
+    use \App\Models\Concerns\FlushesContentCache;
+
     protected $fillable = ['key', 'group', 'value'];
 
     protected function casts(): array

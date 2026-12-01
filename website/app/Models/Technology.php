@@ -9,7 +9,7 @@ use Spatie\Translatable\HasTranslations;
 
 class Technology extends Model
 {
-    use HasTranslations, Activatable, Ordered;
+    use HasTranslations, Activatable, Ordered, \App\Models\Concerns\FlushesContentCache;
 
     protected $fillable = ['slug', 'name', 'description', 'logos', 'color', 'sort_order', 'is_active', 'published_locales'];
 

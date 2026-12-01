@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\Page;
 use App\Models\PageSection;
 use App\Sections\SectionRegistry;
+use App\Support\ContentCache;
 use App\Support\Locales;
 
 class PageContentService
@@ -24,6 +25,12 @@ class PageContentService
     {
         $locale = app()->getLocale();
 
+        return ContentCache::remember("page.{$page->id}.{$locale}", fn () => $this->build($page, $locale));
+    }
+
+    /** @return array<int, array{id: int, type: string, props: array<string, mixed>}> */
+    private function build(Page $page, string $locale): array
+    {
         return $page->sections
             ->filter(fn (PageSection $s) => $s->is_active && SectionRegistry::has($s->type))
             ->map(function (PageSection $s) use ($locale) {

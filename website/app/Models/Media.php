@@ -8,7 +8,7 @@ use Spatie\Translatable\HasTranslations;
 
 class Media extends Model
 {
-    use HasTranslations;
+    use HasTranslations, \App\Models\Concerns\FlushesContentCache;
 
     protected $table = 'media';
 
