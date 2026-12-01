@@ -10,7 +10,10 @@ use Spatie\Translatable\HasTranslations;
 
 class CaseStudy extends Model
 {
-    use HasTranslations, Publishable, Ordered, HasSeo;
+    use HasTranslations, Publishable, Ordered, HasSeo, \App\Models\Concerns\SanitizesHtml;
+
+    /** @var array<int, string> */
+    protected array $sanitize = ['body'];
 
     protected $fillable = ['slug', 'title', 'client_name', 'summary', 'body', 'tags', 'industry_id', 'image_id', 'is_featured', 'sort_order', 'status', 'published_at', 'published_locales'];
 

@@ -10,7 +10,10 @@ use Spatie\Translatable\HasTranslations;
 
 class JobPosting extends Model
 {
-    use HasTranslations, Publishable, Ordered, HasSeo;
+    use HasTranslations, Publishable, Ordered, HasSeo, \App\Models\Concerns\SanitizesHtml;
+
+    /** @var array<int, string> */
+    protected array $sanitize = ['description'];
 
     protected $table = 'jobs';
 

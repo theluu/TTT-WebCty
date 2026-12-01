@@ -9,7 +9,10 @@ use Spatie\Translatable\HasTranslations;
 
 class Post extends Model
 {
-    use HasTranslations, Publishable, HasSeo;
+    use HasTranslations, Publishable, HasSeo, \App\Models\Concerns\SanitizesHtml;
+
+    /** @var array<int, string> */
+    protected array $sanitize = ['body'];
 
     protected $fillable = ['slug', 'title', 'excerpt', 'body', 'category_id', 'cover_id', 'author_name', 'reading_minutes', 'is_featured', 'status', 'published_at', 'published_locales'];
 

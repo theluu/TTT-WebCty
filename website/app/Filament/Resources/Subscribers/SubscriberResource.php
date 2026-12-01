@@ -1,0 +1,56 @@
+<?php
+
+namespace App\Filament\Resources\Subscribers;
+
+use App\Filament\Resources\Subscribers\Pages\ListSubscribers;
+use App\Filament\Resources\Subscribers\Pages\EditSubscriber;
+use App\Filament\Resources\Subscribers\Schemas\SubscriberForm;
+use App\Filament\Resources\Subscribers\Tables\SubscribersTable;
+
+use App\Models\Subscriber;
+use BackedEnum;
+use Filament\Resources\Resource;
+use Filament\Schemas\Schema;
+use Filament\Support\Icons\Heroicon;
+use Filament\Tables\Table;
+use UnitEnum;
+
+class SubscriberResource extends Resource
+{
+    protected static ?string $model = Subscriber::class;
+
+    protected static ?string $slug = 'subscribers';
+
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedEnvelope;
+
+    protected static string|UnitEnum|null $navigationGroup = 'Blog';
+
+    protected static ?int $navigationSort = 4;
+
+    protected static ?string $modelLabel = 'Người đăng ký';
+
+    protected static ?string $pluralModelLabel = 'Người đăng ký bản tin';
+
+    public static function form(Schema $schema): Schema
+    {
+        return SubscriberForm::configure($schema);
+    }
+
+    public static function table(Table $table): Table
+    {
+        return SubscribersTable::configure($table);
+    }
+
+    public static function getRelations(): array
+    {
+        return [];
+    }
+
+    public static function getPages(): array
+    {
+        return [
+            'index' => ListSubscribers::route('/'),
+            'edit' => EditSubscriber::route('/{record}/edit'),
+        ];
+    }
+}

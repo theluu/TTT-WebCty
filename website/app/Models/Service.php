@@ -10,7 +10,10 @@ use Spatie\Translatable\HasTranslations;
 
 class Service extends Model
 {
-    use HasTranslations, Publishable, Ordered, HasSeo;
+    use HasTranslations, Publishable, Ordered, HasSeo, \App\Models\Concerns\SanitizesHtml;
+
+    /** @var array<int, string> */
+    protected array $sanitize = ['body'];
 
     protected $fillable = ['slug', 'title', 'short_title', 'tagline', 'summary', 'excerpt', 'best_for', 'discuss', 'body', 'highlights', 'visual', 'visual_label', 'color', 'image_id', 'is_featured', 'sort_order', 'status', 'published_at', 'published_locales'];
 

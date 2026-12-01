@@ -13,6 +13,19 @@ use Illuminate\Database\Eloquent\Builder;
  */
 trait Publishable
 {
+    public static function bootPublishable(): void
+    {
+        static::saving(function ($model) {
+            if ($model->status === ContentStatus::Published && $model->published_at === null) {
+                $model->published_at = now();
+            }
+            $locales = $model->published_locales ?? [];
+            if (! in_array(Locales::default(), $locales, true)) {
+                $model->published_locales = array_values(array_unique([Locales::default(), ...$locales]));
+            }
+        });
+    }
+
     public function initializePublishable(): void
     {
         $this->mergeCasts([

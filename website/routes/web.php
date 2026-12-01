@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AboutController;
+use App\Http\Controllers\Admin\CvDownloadController;
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\CareersController;
 use App\Http\Controllers\ContactController;
@@ -17,6 +18,11 @@ use App\Support\Locales;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', fn () => redirect('/'.Locales::default(), 301));
+
+// Admin-only file download (outside Filament so it can stream; same auth guard).
+Route::get('/admin/job-applications/{application}/cv', CvDownloadController::class)
+    ->middleware(['auth'])
+    ->name('admin.cv');
 
 Route::prefix('{locale}')
     ->where(['locale' => implode('|', Locales::supported())])

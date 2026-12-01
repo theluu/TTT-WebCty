@@ -10,7 +10,10 @@ use Spatie\Translatable\HasTranslations;
 
 class Product extends Model
 {
-    use HasTranslations, Publishable, Ordered, HasSeo;
+    use HasTranslations, Publishable, Ordered, HasSeo, \App\Models\Concerns\SanitizesHtml;
+
+    /** @var array<int, string> */
+    protected array $sanitize = ['body'];
 
     protected $fillable = ['slug', 'anchor', 'title', 'tagline', 'excerpt', 'built_for', 'body', 'highlights', 'tags', 'visual', 'visual_label', 'external_url', 'image_id', 'is_featured', 'sort_order', 'status', 'published_at', 'published_locales'];
 
