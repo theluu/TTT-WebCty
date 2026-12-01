@@ -1,0 +1,23 @@
+<?php
+
+namespace App\Models;
+
+use App\Models\Concerns\Activatable;
+use App\Models\Concerns\Ordered;
+use Illuminate\Database\Eloquent\Model;
+use Spatie\Translatable\HasTranslations;
+
+class Category extends Model
+{
+    use HasTranslations, Activatable, Ordered;
+
+    protected $fillable = ['slug', 'name', 'sort_order', 'is_active', 'published_locales'];
+
+    /** @var array<int, string> */
+    public array $translatable = ['name'];
+
+    public function posts(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(Post::class);
+    }
+}
