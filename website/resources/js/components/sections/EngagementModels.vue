@@ -14,7 +14,7 @@ const colors = ['c1', 'c2', 'c3'];
             <SectionHead :heading="data.heading" />
             <div class="g3">
                 <div v-for="(s, i) in data.services" :key="s.slug" class="card" :class="s.color || colors[i % 3]">
-                    <h3>{{ s.title }}</h3>
+                    <h3>{{ s.short_title }}</h3>
                     <p>{{ s.summary || s.excerpt }}</p>
                     <Link class="link" :href="s.url">{{ t('Learn more') }}</Link>
                 </div>

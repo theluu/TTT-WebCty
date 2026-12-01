@@ -9,6 +9,12 @@ class MenuItem extends Model
 {
     use HasTranslations;
 
+    protected static function booted(): void
+    {
+        static::saved(fn () => \App\Services\MenuService::flush());
+        static::deleted(fn () => \App\Services\MenuService::flush());
+    }
+
     protected $fillable = ['menu_id', 'parent_id', 'label', 'route_name', 'url', 'open_in_new_tab', 'sort_order', 'is_active'];
 
     /** @var array<int, string> */

@@ -27,6 +27,7 @@ class Present
         return [
             'slug' => $s->slug,
             'title' => $s->title,
+            'short_title' => $s->short_title ?: $s->title,
             'tagline' => $s->tagline,
             'summary' => $s->summary,
             'excerpt' => $s->excerpt,

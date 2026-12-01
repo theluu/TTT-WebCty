@@ -12,10 +12,10 @@ class Service extends Model
 {
     use HasTranslations, Publishable, Ordered, HasSeo;
 
-    protected $fillable = ['slug', 'title', 'tagline', 'summary', 'excerpt', 'best_for', 'discuss', 'body', 'highlights', 'visual', 'visual_label', 'color', 'image_id', 'is_featured', 'sort_order', 'status', 'published_at', 'published_locales'];
+    protected $fillable = ['slug', 'title', 'short_title', 'tagline', 'summary', 'excerpt', 'best_for', 'discuss', 'body', 'highlights', 'visual', 'visual_label', 'color', 'image_id', 'is_featured', 'sort_order', 'status', 'published_at', 'published_locales'];
 
     /** @var array<int, string> */
-    public array $translatable = ['title', 'tagline', 'summary', 'excerpt', 'best_for', 'discuss', 'body', 'highlights', 'visual_label'];
+    public array $translatable = ['title', 'short_title', 'tagline', 'summary', 'excerpt', 'best_for', 'discuss', 'body', 'highlights', 'visual_label'];
 
     protected function casts(): array
     {

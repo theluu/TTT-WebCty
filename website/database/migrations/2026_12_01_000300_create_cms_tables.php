@@ -34,6 +34,7 @@ return new class extends Migration
             $table->id();
             $table->string('slug')->unique();
             $table->json('title');
+            $table->json('short_title')->nullable();
             $table->json('tagline')->nullable();
             $table->json('summary')->nullable();
             $table->json('excerpt')->nullable();

@@ -35,7 +35,7 @@ class ContactForm extends SectionType
     {
         return [
             ...$data,
-            'services' => Service::visible()->ordered()->get()->map(fn ($s) => ['slug' => $s->slug, 'title' => $s->title])->all(),
+            'services' => Service::visible()->ordered()->get()->map(fn ($s) => ['slug' => $s->slug, 'title' => $s->short_title ?: $s->title])->all(),
             'technologies' => Technology::visible()->ordered()->get()->map(fn ($t) => ['slug' => $t->slug, 'name' => $t->name])->all(),
         ];
     }
