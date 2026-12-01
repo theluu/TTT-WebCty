@@ -62,10 +62,10 @@ function submit() {
 </script>
 
 <template>
-<section :class="data.theme || 'dk2'">
+<section :class="data.theme || 'wh'">
         <div class="w">
             <div class="two">
-                <div id="form" class="formcard wh">
+                <div id="form" class="formcard">
                     <template v-if="!done">
                         <h2 style="font-size: 26px">{{ data.heading }}</h2>
                         <p v-if="data.lead" class="fine" style="margin: 0 0 18px">{{ data.lead }}</p>

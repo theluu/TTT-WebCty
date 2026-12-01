@@ -6,7 +6,7 @@ defineProps({ data: { type: Object, required: true } });
 </script>
 
 <template>
-<div class="hero dk" :class="{ s: data.variant === 'small' }">
+<div class="hero wh" :class="{ s: data.variant === 'small' }">
         <div class="w">
             <div>
                 <slot name="before" />

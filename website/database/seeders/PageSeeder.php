@@ -84,7 +84,7 @@ class PageSeeder extends Seeder
                     [
                         'tech_marquee',
                         [
-                            'theme' => 'dk2',
+                            'theme' => 'gy',
                             'items' => [
                                 'Java',
                                 'Spring Boot',
@@ -116,7 +116,7 @@ class PageSeeder extends Seeder
                     [
                         'capabilities',
                         [
-                            'theme' => 'dk',
+                            'theme' => 'nv',
                             'heading' => 'Engineering Capabilities for Different Product Needs',
                             'lead' => 'Explore our capabilities across Java, front-end development, React Native, Shopify, AI, and QA and testing, and discuss your specific stack with our team.',
                             'stats' => [
@@ -150,7 +150,7 @@ class PageSeeder extends Seeder
                     [
                         'industries',
                         [
-                            'theme' => 'bl',
+                            'theme' => 'gy',
                             'heading' => 'Technology Solutions Informed by Your Industry',
                             'lead' => 'Explore how software engineering needs vary across banking, fintech, data and e-commerce.',
                         ],
@@ -188,7 +188,7 @@ class PageSeeder extends Seeder
                     [
                         'value_prop',
                         [
-                            'theme' => 'dk',
+                            'theme' => 'wh',
                             'heading' => 'A Software Development Partner That Works With Your Business',
                             'lead' => 'Good outsourcing starts with a clear understanding of what you are building, how your team works and what successful delivery looks like. We focus our conversations on technical fit, collaboration and project expectations.',
                             'points' => [
@@ -201,7 +201,7 @@ class PageSeeder extends Seeder
                     [
                         'case_studies',
                         [
-                            'theme' => 'dk2',
+                            'theme' => 'gy',
                             'heading' => 'Explore Our Work',
                             'variant' => 'full',
                             'limit' => 3,
@@ -218,7 +218,7 @@ class PageSeeder extends Seeder
                     [
                         'cta',
                         [
-                            'theme' => 'rd',
+                            'theme' => 'nv',
                             'heading' => 'Planning Your Next Software Development Project?',
                             'lead' => 'Tell us about your project, the skills you need and your expected timeline. We will review your enquiry and discuss suitable next steps.',
                             'primary' => [
@@ -275,14 +275,14 @@ class PageSeeder extends Seeder
                     [
                         'technologies',
                         [
-                            'theme' => 'dk',
+                            'theme' => 'gy',
                             'heading' => 'Technology Expertise to Match Your Requirements',
                         ],
                     ],
                     [
                         'process',
                         [
-                            'theme' => 'bl',
+                            'theme' => 'nv',
                             'heading' => 'A Clear Approach to Starting a Project',
                             'variant' => 's5',
                             'steps' => [
@@ -312,7 +312,7 @@ class PageSeeder extends Seeder
                     [
                         'products',
                         [
-                            'theme' => 'dk2',
+                            'theme' => 'wh',
                             'heading' => 'Products We Have Built',
                             'lead' => 'Alongside engineering services, TTT offers ready-to-deploy platforms for education, libraries, training and enterprise operations.',
                         ],
@@ -320,7 +320,7 @@ class PageSeeder extends Seeder
                     [
                         'faq',
                         [
-                            'theme' => 'wh',
+                            'theme' => 'gy',
                             'heading' => 'Frequently Asked Questions About Our Services',
                             'group' => 'services',
                         ],
@@ -328,7 +328,7 @@ class PageSeeder extends Seeder
                     [
                         'cta',
                         [
-                            'theme' => 'rd',
+                            'theme' => 'nv',
                             'heading' => 'Tell Us What You Need to Build',
                             'lead' => 'Share your preferred engagement model, technology stack, team requirements and timeline. We will help identify the information needed for the next conversation.',
                             'primary' => [
@@ -388,7 +388,7 @@ class PageSeeder extends Seeder
                     [
                         'process',
                         [
-                            'theme' => 'dk',
+                            'theme' => 'gy',
                             'heading' => 'How We Approach Client Collaboration',
                             'variant' => 's4',
                             'steps' => [
@@ -414,7 +414,7 @@ class PageSeeder extends Seeder
                     [
                         'company_glance',
                         [
-                            'theme' => 'bl',
+                            'theme' => 'nv',
                             'heading' => 'Company at a Glance',
                             'facts' => [
                                 [
@@ -448,14 +448,14 @@ class PageSeeder extends Seeder
                     [
                         'team',
                         [
-                            'theme' => 'dk2',
+                            'theme' => 'wh',
                             'heading' => 'Meet the People Behind the Work',
                         ],
                     ],
                     [
                         'case_studies',
                         [
-                            'theme' => 'wh',
+                            'theme' => 'gy',
                             'heading' => 'Our Work and Technical Experience',
                             'lead' => 'Explore approved project examples to understand the challenges addressed, technologies involved and scope of work delivered. Client identities and outcomes will only be shared where permission has been granted.',
                             'variant' => 'compact',
@@ -465,7 +465,7 @@ class PageSeeder extends Seeder
                     [
                         'offices',
                         [
-                            'theme' => 'dk',
+                            'theme' => 'wh',
                             'heading' => 'Where to Find Us',
                             'badge' => 'Notified with the Vietnam Ministry of Industry and Trade for online business activity.',
                             'link_label' => 'View careers',
@@ -474,7 +474,7 @@ class PageSeeder extends Seeder
                     [
                         'cta',
                         [
-                            'theme' => 'rd',
+                            'theme' => 'nv',
                             'heading' => 'Explore a Potential Partnership',
                             'lead' => 'If you are evaluating software development partners in Vietnam, share your requirements and start a conversation with our team.',
                             'primary' => [
@@ -529,7 +529,7 @@ class PageSeeder extends Seeder
                     [
                         'job_facts',
                         [
-                            'theme' => 'dk',
+                            'theme' => 'gy',
                             'heading' => 'What Candidates Should Know',
                             'facts' => [
                                 [
@@ -567,7 +567,7 @@ class PageSeeder extends Seeder
                     [
                         'process_intro',
                         [
-                            'theme' => 'dk2',
+                            'theme' => 'nv',
                             'heading' => 'Our Recruitment Process',
                             'lead' => 'The steps for each role will be explained during recruitment. Your recruiter can clarify interview stages, assessments and expected next steps.',
                         ],
@@ -575,7 +575,7 @@ class PageSeeder extends Seeder
                     [
                         'apply_form',
                         [
-                            'theme' => 'bl',
+                            'theme' => 'wh',
                             'heading' => 'Ready to Apply?',
                             'lead' => 'Name and email are enough to start. Review the requirements for your chosen position and submit the requested information.',
                             'success' => 'We have received your application.',
@@ -584,7 +584,7 @@ class PageSeeder extends Seeder
                     [
                         'faq',
                         [
-                            'theme' => 'wh',
+                            'theme' => 'gy',
                             'heading' => 'Careers FAQ',
                             'group' => 'careers',
                         ],
@@ -617,7 +617,7 @@ class PageSeeder extends Seeder
                     [
                         'newsletter',
                         [
-                            'theme' => 'bl',
+                            'theme' => 'nv',
                             'heading' => 'Get new articles by email.',
                             'lead' => 'One useful email at a time. Unsubscribe whenever you like.',
                             'success' => 'Thank you. You’re on the list.',
@@ -643,7 +643,7 @@ class PageSeeder extends Seeder
                     [
                         'contact_form',
                         [
-                            'theme' => 'dk2',
+                            'theme' => 'wh',
                             'heading' => 'Share Your Requirements',
                             'lead' => 'Two fields are enough to start. Add more detail if you like.',
                             'success' => 'Thank you for contacting Thuan Thanh Tech. Your enquiry has been submitted.',
@@ -662,7 +662,7 @@ class PageSeeder extends Seeder
                     [
                         'faq',
                         [
-                            'theme' => 'wh',
+                            'theme' => 'gy',
                             'heading' => 'Contact FAQ',
                             'group' => 'contact',
                         ],

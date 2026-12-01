@@ -5,7 +5,7 @@ defineProps({ data: { type: Object, required: true } });
 </script>
 
 <template>
-<section :class="data.theme || 'wh'">
+<section :class="data.theme || 'gy'">
         <div class="w">
             <SectionHead :heading="data.heading" />
             <details v-for="(f, i) in data.items" :key="i">

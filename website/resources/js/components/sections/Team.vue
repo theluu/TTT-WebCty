@@ -6,7 +6,7 @@ defineProps({ data: { type: Object, required: true } });
 </script>
 
 <template>
-<section :class="data.theme || 'dk2'">
+<section :class="data.theme || 'wh'">
         <div class="w">
             <SectionHead :heading="data.heading" :lead="data.lead" />
             <div class="g3">

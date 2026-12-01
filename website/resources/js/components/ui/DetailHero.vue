@@ -7,7 +7,7 @@ const t = useT();
 </script>
 
 <template>
-    <div class="hero s dk">
+    <div class="hero s wh">
         <div class="w">
             <nav v-if="crumbs.length" class="crumbs" aria-label="Breadcrumb">
                 <template v-for="(c, i) in crumbs" :key="i">

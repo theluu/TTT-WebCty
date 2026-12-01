@@ -34,7 +34,7 @@ const routes = usePage().props.routes;
             <AsideCta :heading="t('Get a Proposal')" />
         </div>
     </section>
-    <section v-if="related.length" class="dk2">
+    <section v-if="related.length" class="gy">
         <div class="w">
             <div class="head"><h2>{{ t('Related articles') }}</h2></div>
             <div class="g3">

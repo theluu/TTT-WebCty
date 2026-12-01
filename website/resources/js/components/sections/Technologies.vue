@@ -7,7 +7,7 @@ const colors = ['c1', 'c2', 'c3'];
 </script>
 
 <template>
-<section :class="data.theme || 'dk'">
+<section :class="data.theme || 'gy'">
         <div class="w">
             <SectionHead :heading="data.heading" :lead="data.lead" />
             <div class="g3">

@@ -39,7 +39,7 @@ const routes = usePage().props.routes;
             </AsideCta>
         </div>
     </section>
-    <section v-if="others.length" class="dk2">
+    <section v-if="others.length" class="gy">
         <div class="w">
             <div class="head"><h2>{{ t('Other products') }}</h2></div>
             <div class="g3">

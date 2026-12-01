@@ -53,9 +53,9 @@ function submit() {
 </script>
 
 <template>
-<section :class="data.theme || 'bl'" id="apply">
+<section :class="data.theme || 'wh'" id="apply">
         <div class="w">
-            <div class="formcard wh" style="max-width: 760px; margin: 0 auto">
+            <div class="formcard" style="max-width: 760px; margin: 0 auto">
                 <form v-if="!done" novalidate @submit.prevent="submit">
                     <h2 style="font-size: 26px">{{ data.heading }}</h2>
                     <p v-if="data.lead" class="fine" style="margin: 0 0 18px">{{ data.lead }}</p>

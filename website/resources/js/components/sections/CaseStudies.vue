@@ -8,7 +8,7 @@ const t = useT();
 </script>
 
 <template>
-<section :class="data.theme || 'dk2'">
+<section :class="data.theme || 'gy'">
         <div class="w">
             <SectionHead :heading="data.heading" :lead="data.lead" />
             <div class="g3">

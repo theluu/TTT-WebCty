@@ -63,5 +63,10 @@ Pest feature tests: routes/redirects/locale, SSR-independent page props, form va
 - **Language switcher → dropdown.** Header: compact button (globe icon + current code, e.g. `EN ▾`) opening a menu with full names (English, Tiếng Việt, 日本語, 한국어); keyboard accessible (Esc closes, arrow keys, click-outside), links go to the same page in the other locale. Mobile drawer keeps its language chips (short codes). Replaces the inline `EN | 日本語 | 한국어 | VI` text.
 - **New typography** (Montserrat/Roboto felt dated): headings **Plus Jakarta Sans** (700/800), body **Inter** (400/500/600), both self-hosted via @fontsource (Vietnamese subsets included, no Google Fonts request). JA/KO pages fall back to Noto Sans JP / Noto Sans KR. Only the `--hf`/`--bf` tokens and font weights change; sizes/layout stay.
 
+## 6c. Design V2 (owner request 2026-12-01)
+- Source of truth for visuals is now `Design_V2/*.html` (light theme: white header, navy #0A2A5E, blue #0B4EA2, teal #00639F, red/yellow accents). Content and markup are unchanged from V1; only CSS, section themes (`wh`, `gy`, `nv`), formcard and newsletter button differ.
+- Fonts stay Plus Jakarta Sans / Inter and the language dropdown stays (owner decisions in 6b override V2's Montserrat/Roboto and inline language list).
+- Legacy themes in stored content are remapped by migration (dk→nv, dk2→gy, bl→nv, rd→nv).
+
 ## 7. Left to the builder / cannot be done here
 - Real HTTPS deployment needs a server, domain and SMTP from the company: deliverable is production compose, nginx config with TLS (certbot), backup script (mysqldump + storage tar via scheduler), log rotation, healthcheck, and README/admin guide. Actual go-live is done when credentials exist.

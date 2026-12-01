@@ -3,7 +3,7 @@ defineProps({ data: { type: Object, required: true } });
 </script>
 
 <template>
-<section :class="data.theme || 'dk'">
+<section :class="data.theme || 'wh'">
         <div class="w">
             <div class="g2" style="align-items: center">
                 <div>

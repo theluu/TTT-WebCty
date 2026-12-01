@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Validator;
 
 abstract class SectionType
 {
-    public const THEMES = ['wh' => 'Trắng', 'dk' => 'Tối (lưới)', 'dk2' => 'Tối', 'bl' => 'Xanh gradient', 'rd' => 'Đỏ gradient'];
+    public const THEMES = ['wh' => 'Trắng', 'gy' => 'Xám xanh nhạt', 'nv' => 'Xanh navy'];
 
     abstract public function key(): string;
 

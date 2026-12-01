@@ -5,7 +5,7 @@ defineProps({ data: { type: Object, required: true } });
 </script>
 
 <template>
-<section class="final" :class="data.theme || 'rd'">
+<section class="final" :class="data.theme || 'nv'">
         <div class="w">
             <h2>{{ data.heading }}</h2>
             <p v-if="data.lead" class="lead">{{ data.lead }}</p>

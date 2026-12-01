@@ -7,7 +7,7 @@ const t = useT();
 </script>
 
 <template>
-<div :class="data.theme || 'dk2'">
+<div :class="data.theme || 'gy'">
         <div class="mq" :aria-label="t('Technologies')">
             <div class="mt">
                 <TechLogo v-for="(n, i) in data.items" :key="'a' + i" :name="n" />

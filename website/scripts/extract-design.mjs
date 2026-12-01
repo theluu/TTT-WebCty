@@ -3,8 +3,8 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 
-const dir = process.argv[2] ?? '../Design';
-const html = readFileSync(join(dir, 'Home - Website 3T.html'), 'utf8');
+const dir = process.argv[2] ?? '../Design_V2';
+const html = readFileSync(join(dir, 'index.html'), 'utf8');
 const css = html.slice(html.indexOf('<style>') + 7, html.indexOf('</style>'));
 mkdirSync('storage/design', { recursive: true });
 writeFileSync('storage/design/original.css', css);
