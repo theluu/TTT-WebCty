@@ -1,7 +1,36 @@
 <?php
 
+use App\Http\Controllers\AboutController;
+use App\Http\Controllers\BlogController;
+use App\Http\Controllers\CareersController;
+use App\Http\Controllers\ContactController;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\LocaleRedirectController;
+use App\Http\Controllers\PrivacyController;
+use App\Http\Controllers\ProductsController;
+use App\Http\Controllers\ServicesController;
+use App\Http\Middleware\SetLocale;
+use App\Support\Locales;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', fn () => redirect('/'.Locales::default(), 301));
+
+Route::prefix('{locale}')
+    ->where(['locale' => implode('|', Locales::supported())])
+    ->middleware(SetLocale::class)
+    ->group(function () {
+        Route::get('/', HomeController::class)->name('home');
+        Route::get('/services', [ServicesController::class, 'index'])->name('services.index');
+        Route::get('/services/{slug}', [ServicesController::class, 'show'])->name('services.show');
+        Route::get('/products/{slug}', [ProductsController::class, 'show'])->name('products.show');
+        Route::get('/about-us', AboutController::class)->name('about');
+        Route::get('/careers', [CareersController::class, 'index'])->name('careers.index');
+        Route::get('/careers/{slug}', [CareersController::class, 'show'])->name('careers.show');
+        Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');
+        Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show');
+        Route::get('/contact', [ContactController::class, 'show'])->name('contact');
+        Route::get('/privacy-policy', PrivacyController::class)->name('privacy');
+    });
+
+// Any other unprefixed GET URL: 301 to the default-locale version when that route exists.
+Route::fallback(LocaleRedirectController::class);
