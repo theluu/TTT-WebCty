@@ -22,9 +22,9 @@ const form = useForm({
     portfolio_url: '',
     consent: false,
     website: '',
-    started_at: 0,
 });
-onMounted(() => (form.started_at = Date.now()));
+let startedAt = 0;
+onMounted(() => (startedAt = Date.now()));
 
 function onFile(e) {
     form.cv = e.target.files[0] ?? null;
@@ -39,7 +39,7 @@ function submit() {
         clientError.value = t('The CV must not be larger than 5 MB.');
         return;
     }
-    form.post(page.props.routes['forms.apply'], {
+    form.transform((d) => ({ ...d, elapsed_ms: Date.now() - startedAt })).post(page.props.routes['forms.apply'], {
         preserveScroll: true,
         forceFormData: true,
         onSuccess: () => {
@@ -101,7 +101,7 @@ function submit() {
                     >
                     <span v-if="form.errors.consent" class="fe">{{ form.errors.consent }}</span>
                     <button class="btn submit" type="submit" :disabled="form.processing">{{ t('Submit application') }}</button>
-                    <p class="err" role="alert">{{ clientError || (form.hasErrors ? t('Please check the highlighted fields.') : '') }}</p>
+                    <p class="err" role="alert">{{ clientError || form.errors.form || (form.hasErrors ? t('Please check the highlighted fields.') : '') }}</p>
                 </form>
                 <div v-else class="done show" role="status">
                     <div class="tick2"><span style="display: contents" v-html="tick" /></div>

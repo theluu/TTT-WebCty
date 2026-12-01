@@ -28,6 +28,14 @@ class AppServiceProvider extends ServiceProvider
         URL::defaults(['locale' => Locales::default()]);
 
         // Public forms: 5 submissions per minute per IP.
-        RateLimiter::for('forms', fn (Request $request) => Limit::perMinute(5)->by($request->ip()));
+        RateLimiter::for('forms', fn (Request $request) => Limit::perMinute(5)->by($request->ip())
+            ->response(function (Request $request, array $headers) {
+                $message = __('Too many requests. Please wait a minute and try again.');
+
+                // Inertia forms show the message inline instead of an error page.
+                return $request->header('X-Inertia')
+                    ? back()->withErrors(['form' => $message])
+                    : response($message, 429, $headers);
+            }));
     }
 }

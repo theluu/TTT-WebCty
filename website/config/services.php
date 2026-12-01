@@ -35,4 +35,10 @@ return [
         ],
     ],
 
+
+    'notify' => [
+        'sales' => env('NOTIFY_SALES_EMAIL'),
+        'hr' => env('NOTIFY_HR_EMAIL'),
+    ],
+
 ];

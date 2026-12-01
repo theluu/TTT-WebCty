@@ -27,13 +27,13 @@ const form = useForm({
     timeline: 'planning',
     consent: false,
     website: '',
-    started_at: 0,
     source_page: '',
     utm: {},
 });
 
+let startedAt = 0;
 onMounted(() => {
-    form.started_at = Date.now();
+    startedAt = Date.now();
     form.source_page = window.location.href.slice(0, 500);
     const q = new URLSearchParams(window.location.search);
     const utm = {};
@@ -50,7 +50,7 @@ function submit() {
         clientError.value = t('Please add your name, a valid work email and accept the Privacy Policy.');
         return;
     }
-    form.post(page.props.routes['forms.contact'], {
+    form.transform((d) => ({ ...d, elapsed_ms: Date.now() - startedAt })).post(page.props.routes['forms.contact'], {
         preserveScroll: true,
         onSuccess: () => {
             who.value = form.full_name.trim().split(' ')[0];

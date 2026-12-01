@@ -8,15 +8,16 @@ const page = usePage();
 const t = useT();
 const done = ref(false);
 const input = ref(null);
-const form = useForm({ email: '', website: '', started_at: 0 });
-onMounted(() => (form.started_at = Date.now()));
+const form = useForm({ email: '', website: '' });
+let startedAt = 0;
+onMounted(() => (startedAt = Date.now()));
 
 function submit() {
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(form.email.trim())) {
         input.value?.focus();
         return;
     }
-    form.post(page.props.routes['forms.subscribe'], {
+    form.transform((d) => ({ ...d, elapsed_ms: Date.now() - startedAt })).post(page.props.routes['forms.subscribe'], {
         preserveScroll: true,
         onSuccess: () => {
             done.value = true;
@@ -41,7 +42,7 @@ function submit() {
                         {{ t('Subscribe') }}
                     </button>
                 </form>
-                <p v-if="form.errors.email" class="fe" style="color: var(--wn); margin-top: 8px">{{ form.errors.email }}</p>
+                <p v-if="form.errors.email || form.errors.form" class="fe" style="color: var(--wn); margin-top: 8px">{{ form.errors.email || form.errors.form }}</p>
                 <p class="nd" :class="{ show: done }" role="status">{{ data.success || t('Thank you. You’re on the list.') }}</p>
             </div>
         </div>

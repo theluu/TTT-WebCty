@@ -38,6 +38,15 @@ return [
             'report' => false,
         ],
 
+        // Private uploads (CVs). Never web-accessible; downloads go through an authorized controller.
+        'private' => [
+            'driver' => 'local',
+            'root' => storage_path('app/private'),
+            'serve' => false,
+            'throw' => false,
+            'report' => false,
+        ],
+
         'public' => [
             'driver' => 'local',
             'root' => storage_path('app/public'),
