@@ -20,24 +20,62 @@ Website chính thức của Thuan Thanh Tech: Laravel 13 + Vue 3/Inertia SSR cho
 | `resources/css/app.css` | CSS gốc của Design V2 + phần bổ sung |
 | `database/seeders` | Nội dung ban đầu lấy từ HTML (nội dung chưa xác thực để Draft/ẩn) |
 
-## Chạy local (Docker)
+## Cài đặt nhanh cho người mới nhận dự án
+
+Yêu cầu: Git, Docker (Docker Desktop trên máy cá nhân), Node 20+.
 
 ```bash
-cp .env.example .env
+git clone https://github.com/theluu/TTT-WebCty.git
+cd TTT-WebCty/website
+cp .env.example .env                       # sửa mật khẩu DB/SMTP nếu cần
 docker compose up -d --build
 docker compose exec app composer install
 docker compose exec app php artisan key:generate
+```
+
+Sau đó nạp dữ liệu theo **một** trong hai cách:
+
+**Cách A: nhập bản DB có sẵn (khuyên dùng).** Đây là đúng dữ liệu website lúc bàn giao.
+
+```bash
+docker compose exec -T mysql sh -c 'mysql -uroot -p"$MYSQL_ROOT_PASSWORD" "$MYSQL_DATABASE"' < database/dump/ttt.sql
+docker compose exec app sh -c 'mkdir -p storage/app/public/media/legacy && cp database/seeders/data/legacy/images/* storage/app/public/media/legacy/'
+docker compose exec app php artisan migrate --force   # áp dụng migration mới hơn bản dump (nếu có)
+```
+
+**Cách B: dựng lại từ seeder.** Kết quả giống cách A, nhưng được tạo lại từ mã nguồn.
+
+```bash
 docker compose exec app php artisan migrate --seed
-docker compose exec app php artisan db:seed --class=LegacyContentSeeder   # nội dung chuyển từ site cũ
-docker compose exec app php artisan db:seed --class=TranslationSeeder     # bản dịch VI/JA/KO/EN (chạy sau LegacyContentSeeder)
+docker compose exec app php artisan db:seed --class=LegacyContentSeeder   # nội dung chuyển từ site cũ (kèm ảnh)
+docker compose exec app php artisan db:seed --class=TranslationSeeder     # bản dịch VI/JA/KO/EN
+```
+
+Cuối cùng, ở cả hai cách:
+
+```bash
 docker compose exec app php artisan storage:link
-docker compose exec app php artisan app:create-admin you@company.com --name="Tên bạn"
+docker compose exec app php artisan app:create-admin you@company.com --name="Tên bạn"   # tạo tài khoản Super Admin, nhập mật khẩu khi được hỏi
 npm ci && npm run build          # build JS/CSS + SSR bundle
 docker compose restart ssr
 ```
 
 - Website: http://localhost:8080/en · Admin: http://localhost:8080/admin · Mailpit (xem email thử): http://localhost:8025
 - Phát triển frontend: `npm run dev` (Vite HMR).
+
+### Về bản DB `database/dump/ttt.sql`
+
+- File SQL cho MySQL 8.4 (utf8mb4), gồm cả cấu trúc bảng lẫn dữ liệu, chụp ngày 02/12/2026.
+- Có đủ nội dung của website: trang, section, dịch vụ, sản phẩm, công nghệ, FAQ, văn phòng, menu, SEO, bài viết (4 ngôn ngữ), tin tuyển dụng, dự án, cài đặt, vai trò và quyền.
+- **Không chứa** tài khoản người dùng, session, cache, hàng đợi, liên hệ, hồ sơ ứng tuyển hay người đăng ký. Repo đang công khai, nên các dữ liệu này không được commit; tài khoản admin tạo bằng `app:create-admin`.
+- Ảnh của bài viết và dự án nằm ở `database/seeders/data/legacy/images` (đã có trong git). Lệnh `cp` ở Cách A sẽ chép chúng vào `storage`.
+- Xuất lại bản dump từ DB hiện tại (ví dụ sau khi sửa nội dung):
+  ```bash
+  docker run -d --name ttt-export -e MYSQL_ROOT_PASSWORD=secret -e MYSQL_DATABASE=ttt_export -p 3399:3306 mysql:8.4 --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+  php scripts/export-content-db.php        # tạo schema + chép các bảng nội dung sang ttt_export
+  docker exec ttt-export mysqldump -uroot -psecret --skip-comments --set-gtid-purged=OFF --no-tablespaces ttt_export > database/dump/ttt.sql
+  docker rm -f ttt-export
+  ```
 
 ### Chạy local không cần Docker
 
@@ -69,7 +107,7 @@ Ngày đăng bài là ước tính theo ngày upload ảnh trên site cũ (site 
 ## Kiểm thử
 
 ```bash
-./vendor/bin/pest                       # 117 test: routes, locale, form, phân quyền, SEO, seeder, admin
+./vendor/bin/pest                       # 154 test: routes, locale, form, phân quyền, SEO, seeder, admin
 BASE_URL=http://localhost:8000 npx playwright test   # E2E desktop + mobile (site phải đang chạy)
 ```
 
@@ -91,8 +129,10 @@ Yêu cầu: máy chủ Linux có Docker, domain trỏ về IP máy chủ, SMTP.
    ```bash
    docker compose -f compose.prod.yaml up -d --build
    docker compose -f compose.prod.yaml exec app php artisan key:generate --force   # chỉ lần đầu
+   # Nạp dữ liệu: Cách A (nhập bản dump, xem phần Cài đặt nhanh) hoặc Cách B (seeder):
    docker compose -f compose.prod.yaml exec app php artisan migrate --force --seed
    docker compose -f compose.prod.yaml exec app php artisan db:seed --class=LegacyContentSeeder --force
+   docker compose -f compose.prod.yaml exec app php artisan db:seed --class=TranslationSeeder --force
    docker compose -f compose.prod.yaml exec app php artisan storage:link
    docker compose -f compose.prod.yaml exec app php artisan app:create-admin admin@<domain> --name="Super Admin"
    docker compose -f compose.prod.yaml exec app php artisan optimize
