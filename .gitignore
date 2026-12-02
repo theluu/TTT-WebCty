@@ -2,3 +2,5 @@
 EST/
 .playwright-mcp/
 .superpowers/
+# Credentials (never commit)
+ACCOUNTS.md
