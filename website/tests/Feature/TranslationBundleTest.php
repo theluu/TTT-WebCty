@@ -65,7 +65,7 @@ it('sanitizes translated HTML and publishes a Vietnamese post in English', funct
     $post = Post::firstWhere('slug', 'gia-cong-phan-mem-tai-viet-nam');
     expect($post->getTranslation('body', 'en'))->toContain('<p>Text</p>')->not->toContain('script')
         ->and($post->published_locales)->toEqualCanonicalizing(['vi', 'en']);
-    $this->get('/en/blog/gia-cong-phan-mem-tai-viet-nam')->assertOk()
+    $this->get('/en/news/gia-cong-phan-mem-tai-viet-nam')->assertOk()
         ->assertInertia(fn (Assert $p) => $p->where('post.title', 'Software Outsourcing in Vietnam')->etc());
 });
 

@@ -75,13 +75,13 @@ it('adds the hotline and social channels from the old site', function () {
         ->and(Setting::get('youtube_url'))->toContain('youtube.com');
 });
 
-it('gives /vi/blog Vietnamese page copy and Vietnamese office addresses', function () {
-    $this->get('/vi/blog')->assertInertia(fn (Assert $p) => $p
+it('gives /vi/news Vietnamese page copy and Vietnamese office addresses', function () {
+    $this->get('/vi/news')->assertInertia(fn (Assert $p) => $p
         ->where('sections.0.props.title', 'Góc chia sẻ: công nghệ, gia công phần mềm và tin tức Thuận Thành Tech')
         ->where('seo.robots', 'index,follow')
         ->where('footer.offices.0.address', 'Số 9 Nguyễn Xiển, Q. Thanh Xuân, TP. Hà Nội')
         ->etc());
-    $this->get('/en/blog')->assertInertia(fn (Assert $p) => $p
+    $this->get('/en/news')->assertInertia(fn (Assert $p) => $p
         ->where('sections.0.props.title', 'Software Outsourcing Insights, Engineering Guides and Company News')->etc());
 });
 

@@ -17,7 +17,7 @@ class LegacyUrls
         13 => 'services', 9 => 'services', 38 => 'services', 47 => 'services', 48 => 'services', 63 => 'services',
         39 => 'products/iet-edu-electronic-contact-book', 40 => 'products/3t-elib-digital-library',
         45 => 'products/3t-elearning-lms', 41 => 'products/3t-erp',
-        49 => 'blog', 50 => 'blog', 51 => 'blog',
+        49 => 'news', 50 => 'news', 51 => 'news',
     ];
 
     /** tin-tuc/{id} pages that were service descriptions on the old site */
@@ -41,13 +41,13 @@ class LegacyUrls
                 return '/vi/services';
             }
             if (Post::visible()->where('slug', $m[2])->exists()) {
-                return '/vi/blog/'.$m[2];
+                return '/vi/news/'.$m[2];
             }
             if (str_starts_with($m[2], 'tuyen-dung') || JobPosting::where('slug', $m[2])->exists()) {
                 return '/vi/careers';
             }
 
-            return '/vi/blog';
+            return '/vi/news';
         }
 
         return null;

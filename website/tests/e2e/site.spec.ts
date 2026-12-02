@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-const pages = ['/en', '/en/services', '/en/about-us', '/en/careers', '/en/blog', '/en/contact'];
+const pages = ['/en', '/en/services', '/en/about-us', '/en/careers', '/en/news', '/en/contact'];
 
 for (const path of pages) {
     test(`${path} renders without JavaScript errors`, async ({ page }) => {

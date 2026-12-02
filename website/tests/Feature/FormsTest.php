@@ -90,8 +90,8 @@ it('returns a form error instead of a 429 page for Inertia requests', function (
     foreach (range(1, 5) as $i) {
         $this->post('/en/forms/subscribe', ['email' => "s$i@acme.test", 'elapsed_ms' => 5000]);
     }
-    $this->from('/en/blog')->withHeader('X-Inertia', 'true')->post('/en/forms/subscribe', ['email' => 'x@acme.test', 'elapsed_ms' => 5000])
-        ->assertRedirect('/en/blog')->assertSessionHasErrors('form');
+    $this->from('/en/news')->withHeader('X-Inertia', 'true')->post('/en/forms/subscribe', ['email' => 'x@acme.test', 'elapsed_ms' => 5000])
+        ->assertRedirect('/en/news')->assertSessionHasErrors('form');
 });
 
 it('stores a job application with the CV on the private disk', function () {

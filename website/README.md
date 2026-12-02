@@ -112,6 +112,7 @@ Seeder chỉ điền các trường còn trống, nên không ghi đè nội dun
 36 bài viết tiếng Việt (31 xuất bản, 5 tin báo chí để Nháp), 13 tin tuyển dụng cũ (Nháp), 3 dự án (ETC, Banking, Promotion),
 Tầm nhìn – Sứ mệnh – Giá trị cốt lõi (trang About), hotline, Facebook, YouTube, địa chỉ văn phòng tiếng Việt và bản tiếng Việt của trang Blog.
 URL cũ (`/tin-tuc/...`, `/loai-tin/...`, `/tuyen-dung/...`, `/lienhe`) được 301 sang trang mới tương ứng dưới `/vi`.
+Trang tin tức nằm ở `/{ngôn ngữ}/news` (theo file SEO v3); mọi URL `/blog` và `/blog/...` cũ được 301 sang `/news` tương ứng, giữ nguyên tham số lọc.
 Ngày đăng bài là ước tính theo ngày upload ảnh trên site cũ (site cũ không hiển thị ngày).
 
 ## Kiểm thử

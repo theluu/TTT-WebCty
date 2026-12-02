@@ -12,7 +12,7 @@ dataset('pages', [
     'services' => ['/en/services', 'services'],
     'about' => ['/en/about-us', 'about'],
     'careers' => ['/en/careers', 'careers'],
-    'blog' => ['/en/blog', 'blog'],
+    'blog' => ['/en/news', 'blog'],
     'contact' => ['/en/contact', 'contact'],
 ]);
 

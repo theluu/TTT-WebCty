@@ -17,9 +17,17 @@ use App\Http\Controllers\ServicesController;
 use App\Http\Controllers\SitemapController;
 use App\Http\Middleware\SetLocale;
 use App\Support\Locales;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', fn () => redirect('/'.Locales::default(), 301));
+
+/** 301 from an old /blog URL to its /news equivalent, keeping the query string. */
+$newsRedirect = fn (Request $request, string $locale, ?string $slug = null) => redirect(
+    '/'.$locale.'/news'.($slug !== null ? '/'.$slug : '').($request->getQueryString() ? '?'.$request->getQueryString() : ''),
+    301
+);
+Route::get('/blog/{slug?}', fn (Request $request, ?string $slug = null) => $newsRedirect($request, Locales::default(), $slug));
 Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
 Route::get('/robots.txt', RobotsController::class)->name('robots');
 
@@ -31,7 +39,7 @@ Route::get('/admin/job-applications/{application}/cv', CvDownloadController::cla
 Route::prefix('{locale}')
     ->where(['locale' => implode('|', Locales::supported())])
     ->middleware(SetLocale::class)
-    ->group(function () {
+    ->group(function () use ($newsRedirect) {
         Route::get('/', HomeController::class)->name('home');
         Route::get('/services', [ServicesController::class, 'index'])->name('services.index');
         Route::get('/services/{slug}', [ServicesController::class, 'show'])->name('services.show');
@@ -39,8 +47,10 @@ Route::prefix('{locale}')
         Route::get('/about-us', AboutController::class)->name('about');
         Route::get('/careers', [CareersController::class, 'index'])->name('careers.index');
         Route::get('/careers/{slug}', [CareersController::class, 'show'])->name('careers.show');
-        Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');
-        Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show');
+        Route::get('/news', [BlogController::class, 'index'])->name('blog.index');
+        Route::get('/news/{slug}', [BlogController::class, 'show'])->name('blog.show');
+        // The listing used to live at /blog (renamed to /news for SEO, Dec 2026).
+        Route::get('/blog/{slug?}', fn (Request $request, ?string $slug = null) => $newsRedirect($request, app()->getLocale(), $slug));
         Route::get('/contact', [ContactController::class, 'show'])->name('contact');
         Route::get('/privacy-policy', PrivacyController::class)->name('privacy');
 

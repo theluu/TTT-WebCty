@@ -19,11 +19,11 @@ it('shows English, not an unapproved draft translation, on a detail page', funct
     $post->update(['status' => 'published', 'published_at' => now()->subDay(), 'published_locales' => ['en'],
         'title' => ['en' => 'QA Outsourcing: What to Define Before Engagement', 'ja' => '下書きタイトル']]);
 
-    $this->get('/ja/blog/qa-outsourcing-what-to-define')->assertInertia(fn (Assert $p) => $p
+    $this->get('/ja/news/qa-outsourcing-what-to-define')->assertInertia(fn (Assert $p) => $p
         ->where('post.title', 'QA Outsourcing: What to Define Before Engagement')->etc());
 
     $post->update(['published_locales' => ['en', 'ja']]);
-    $this->get('/ja/blog/qa-outsourcing-what-to-define')->assertInertia(fn (Assert $p) => $p
+    $this->get('/ja/news/qa-outsourcing-what-to-define')->assertInertia(fn (Assert $p) => $p
         ->where('post.title', '下書きタイトル')->etc());
 });
 

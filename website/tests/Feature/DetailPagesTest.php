@@ -47,12 +47,12 @@ it('shows a published product', function () {
 });
 
 it('404s a draft blog post', function () {
-    $this->get('/en/blog/software-outsourcing-costs-in-vietnam')->assertNotFound();
+    $this->get('/en/news/software-outsourcing-costs-in-vietnam')->assertNotFound();
 });
 
 it('shows a published post with sanitized body', function () {
     publishPost();
-    $this->get('/en/blog/software-outsourcing-costs-in-vietnam')->assertOk()->assertInertia(fn (Assert $p) => $p
+    $this->get('/en/news/software-outsourcing-costs-in-vietnam')->assertOk()->assertInertia(fn (Assert $p) => $p
         ->component('Blog/Show')
         ->where('post.title', 'Software Outsourcing Costs in Vietnam: Key Pricing Factors')
         ->where('post.body', fn ($html) => str_contains($html, '<h2>Pricing</h2>') && ! str_contains($html, '<script'))
@@ -61,7 +61,7 @@ it('shows a published post with sanitized body', function () {
 
 it('serves an untranslated post with English fallback and noindex', function () {
     publishPost();
-    $this->get('/ko/blog/software-outsourcing-costs-in-vietnam')->assertOk()->assertInertia(fn (Assert $p) => $p
+    $this->get('/ko/news/software-outsourcing-costs-in-vietnam')->assertOk()->assertInertia(fn (Assert $p) => $p
         ->where('seo.robots', 'noindex,follow')
         ->where('fallback', true)
         ->etc());

@@ -16,7 +16,7 @@ it('serves a sitemap with published content only', function () {
         ->toContain('<loc>'.url('/en/services').'</loc>')
         ->toContain('<loc>'.url('/en/services/staff-augmentation').'</loc>')
         ->toContain('<loc>'.url('/en/products/3t-erp').'</loc>')
-        ->not->toContain('/en/blog/software-outsourcing-costs-in-vietnam')
+        ->not->toContain('/en/news/software-outsourcing-costs-in-vietnam')
         ->not->toContain('/en/privacy-policy')
         ->not->toContain('<loc>'.url('/vi/services').'</loc>');
 });
@@ -36,7 +36,7 @@ it('includes published posts and open jobs', function () {
     JobPosting::create(['slug' => 'closed-role', 'title' => ['en' => 'Closed'], 'status' => 'published', 'published_at' => now()->subMonth(), 'closes_at' => now()->subDay()]);
 
     $xml = $this->get('/sitemap.xml')->getContent();
-    expect($xml)->toContain('/en/blog/qa-outsourcing-what-to-define')
+    expect($xml)->toContain('/en/news/qa-outsourcing-what-to-define')
         ->toContain('/en/careers/qa-engineer')
         ->not->toContain('closed-role');
 });
