@@ -21,7 +21,7 @@ class HandleInertiaRequests extends Middleware
     protected $rootView = 'app';
 
     /** Settings that may be exposed to the browser. */
-    public const PUBLIC_SETTINGS = ['email', 'phone', 'hotline', 'linkedin_url', 'facebook_url', 'youtube_url', 'business_hours', 'legal_name', 'address'];
+    public const PUBLIC_SETTINGS = ['email', 'phone', 'hotline', 'linkedin_url', 'facebook_url', 'youtube_url', 'business_hours', 'booking_url', 'legal_name', 'address'];
 
     /** Named routes the frontend links to (resolved in the current locale). */
     public const LINKABLE_ROUTES = [

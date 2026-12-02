@@ -74,3 +74,8 @@ it('matches FAQs by their English question', function () {
     TranslationBundle::apply('ko', [$key => '문의 시 어떤 정보를 포함해야 하나요?']);
     expect(Faq::where('group', 'contact')->get()->map->getTranslation('question', 'ko', false)->filter()->first())->toBe('문의 시 어떤 정보를 포함해야 하나요?');
 });
+
+it('decodes HTML entities in plain-text translations', function () {
+    TranslationBundle::apply('ja', ['technology:qa-testing:name' => 'QA &amp; テスト']);
+    expect(App\Models\Technology::firstWhere('slug', 'qa-testing')->getTranslation('name', 'ja'))->toBe('QA & テスト');
+});

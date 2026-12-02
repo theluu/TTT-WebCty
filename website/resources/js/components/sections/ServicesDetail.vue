@@ -26,7 +26,7 @@ const { href } = useLinks();
                         <p v-if="s.excerpt" class="lead">{{ s.excerpt }}</p>
                         <p v-if="s.best_for" class="for"><b>{{ t('Best for:') }}</b> {{ s.best_for }}</p>
                         <p v-if="s.discuss" class="for"><b>{{ t('What to discuss:') }}</b> {{ s.discuss }}</p>
-                        <Link class="btn" :href="href('contact')">{{ t('Get a Proposal') }}</Link>
+                        <Link class="btn o" :href="`${href('contact')}?service=${s.slug}#form`">{{ t('Get a Proposal') }}</Link>
                     </div>
                 </article>
             </div>

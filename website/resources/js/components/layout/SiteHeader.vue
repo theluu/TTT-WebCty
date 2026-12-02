@@ -35,7 +35,7 @@ const items = computed(() => page.props.menus?.header ?? []);
                 >
             </nav>
             <LangDropdown />
-            <Link class="btn n" :href="href('contact#form')">{{ t('Book a Consultation') }}</Link>
+            <a class="btn n" :href="href('booking')">{{ t('Book a 30-Min Call') }}</a>
             <button class="burger" type="button" :aria-label="t('Open menu')" :aria-expanded="drawerOpen" aria-controls="dr" @click="emit('open-drawer')">&#9776;</button>
         </div>
     </header>

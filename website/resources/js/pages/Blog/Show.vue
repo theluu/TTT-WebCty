@@ -31,7 +31,7 @@ const routes = usePage().props.routes;
                 <div v-if="post.markets.length" class="chips" style="margin-top: 28px"><i v-for="m in post.markets" :key="m.slug">{{ m.name }}</i></div>
                 <p style="margin-top: 26px"><Link class="link" :href="routes['blog.index']">← {{ t('Back to blog') }}</Link></p>
             </article>
-            <AsideCta :heading="t('Get a Proposal')" />
+            <AsideCta :heading="t('Evaluating a software development engagement?')" :text="t('Book a 30-Min Call or get a proposal for your project.')" />
         </div>
     </section>
     <section v-if="related.length" class="gy">

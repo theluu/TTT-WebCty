@@ -2,6 +2,7 @@
 
 namespace App\Support;
 
+use App\Models\Office;
 use App\Models\Setting;
 
 /** schema.org JSON-LD built only from verified data (settings + published content). */
@@ -20,7 +21,22 @@ class StructuredData
             'logo' => url('/images/logo-3t.png'),
             'email' => $s['email'] ?? null,
             'telephone' => $s['phone'] ?? null,
-            'address' => ! empty($s['address']) ? ['@type' => 'PostalAddress', 'streetAddress' => $s['address'], 'addressCountry' => 'VN'] : null,
+            'foundingDate' => '2016', // confirmed by the client (SEO content sheet v3)
+            'address' => ! empty($s['address'])
+                ? ['@type' => 'PostalAddress', 'streetAddress' => $s['address'], 'addressCountry' => 'VN']
+                : (Office::visible()->ordered()->get()->map(fn ($o) => array_filter([
+                    '@type' => 'PostalAddress',
+                    'streetAddress' => $o->getTranslation('address', 'en', false) ?: null,
+                    'addressLocality' => $o->getTranslation('name', 'en', false) ?: $o->city,
+                    'addressCountry' => 'VN',
+                ]))->all() ?: null),
+            'contactPoint' => ! empty($s['email']) || ! empty($s['phone']) ? array_filter([
+                '@type' => 'ContactPoint',
+                'contactType' => 'sales',
+                'email' => $s['email'] ?? null,
+                'telephone' => $s['phone'] ?? null,
+                'availableLanguage' => ['English', 'Japanese', 'Korean', 'Vietnamese'],
+            ]) : null,
             'sameAs' => array_values(array_filter([$s['linkedin_url'] ?? null])),
         ]);
     }

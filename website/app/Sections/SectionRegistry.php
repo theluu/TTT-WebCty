@@ -33,6 +33,7 @@ class SectionRegistry
         Types\BlogListing::class,
         Types\Newsletter::class,
         Types\ContactForm::class,
+        Types\QuickContact::class,
         Types\RichText::class,
         Types\Values::class,
     ];

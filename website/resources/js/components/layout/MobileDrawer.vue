@@ -42,7 +42,7 @@ const close = () => (open.value = false);
                 >
             </div>
             <Link class="btn" :href="href('contact')" @click="close">{{ t('Get a Proposal') }}</Link>
-            <Link class="btn o" :href="href('contact#form')" @click="close">{{ t('Book a Consultation') }}</Link>
+            <a class="btn o" :href="href('booking')" @click="close">{{ t('Book a 30-Min Call') }}</a>
         </div>
     </div>
 </template>

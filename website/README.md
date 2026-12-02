@@ -49,6 +49,7 @@ docker compose exec app php artisan migrate --force   # áp dụng migration m�
 docker compose exec app php artisan migrate --seed
 docker compose exec app php artisan db:seed --class=LegacyContentSeeder   # nội dung chuyển từ site cũ (kèm ảnh)
 docker compose exec app php artisan db:seed --class=TranslationSeeder     # bản dịch VI/JA/KO/EN
+docker compose exec app php artisan db:seed --class=ContentV3Seeder       # nội dung v3 theo file SEO content (chạy sau cùng)
 ```
 
 Cuối cùng, ở cả hai cách:
@@ -96,6 +97,15 @@ php artisan serve & php artisan inertia:start-ssr & php artisan queue:work
 Seeder chỉ điền các trường còn trống, nên không ghi đè nội dung đã sửa trong admin. Bản dịch do AI tạo, **cần người bản ngữ rà soát** trước khi chạy chính thức.
 Để xuất gói nguồn cho một ngôn ngữ mới: `php artisan app:translations:export ko --scope=site --out=site-ko.json`.
 
+## Nội dung v3 (feedback SEO content)
+
+`ContentV3Seeder` áp dụng nội dung trong file feedback `TTT_Website_SEO_Content_v3_REVISED.xlsx` (file gốc không nằm trong repo) cho cả 4 ngôn ngữ. Dữ liệu nằm ở `database/seeders/data/content-v3/{en,vi,ja,ko}.json`.
+- Copy được rút gọn, thêm dữ kiện đã xác nhận: thành lập 2016, 300+ nhân sự, 3 văn phòng, hỗ trợ tiếng Anh/Nhật/Hàn.
+- Nút chính đổi thành **Book a 30-Min Call**, nút phụ là **Get a Proposal**.
+- Trang chủ có thêm form 4 trường và mục dành cho agency/công ty IT; trang About có thêm link sang Tuyển dụng.
+- Seeder này **ghi đè** phần nội dung nó phụ trách và chỉ chạy một lần (đánh dấu bằng setting `content_version = 3`).
+- Nút "Book a 30-Min Call" dẫn tới link đặt lịch trong Admin > Cài đặt > **Link đặt lịch gọi 30 phút** (Calendly, Google Calendar…). Nếu để trống, nút dẫn tới thẻ đặt lịch trên trang Liên hệ.
+
 ## Nội dung chuyển từ site cũ (thuanthanhtech.com)
 
 `LegacyContentSeeder` nhập dữ liệu đã được trích xuất sẵn trong `database/seeders/data/legacy` (không tải lại từ server cũ):
@@ -133,6 +143,7 @@ Yêu cầu: máy chủ Linux có Docker, domain trỏ về IP máy chủ, SMTP.
    docker compose -f compose.prod.yaml exec app php artisan migrate --force --seed
    docker compose -f compose.prod.yaml exec app php artisan db:seed --class=LegacyContentSeeder --force
    docker compose -f compose.prod.yaml exec app php artisan db:seed --class=TranslationSeeder --force
+   docker compose -f compose.prod.yaml exec app php artisan db:seed --class=ContentV3Seeder --force
    docker compose -f compose.prod.yaml exec app php artisan storage:link
    docker compose -f compose.prod.yaml exec app php artisan app:create-admin admin@<domain> --name="Super Admin"
    docker compose -f compose.prod.yaml exec app php artisan optimize

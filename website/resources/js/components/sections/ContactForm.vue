@@ -39,6 +39,8 @@ onMounted(() => {
     const utm = {};
     for (const k of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content']) if (q.get(k)) utm[k] = q.get(k).slice(0, 150);
     form.utm = utm;
+    const svc = q.get('service');
+    if (svc && (props.data.services ?? []).some((s) => s.slug === svc)) form.service_interest = svc;
 });
 
 const teamSizes = [['1-2', '1–2'], ['3-5', '3–5'], ['6+', '6+'], ['not_sure', 'Not Sure Yet']];
@@ -151,10 +153,11 @@ function submit() {
                     </div>
                 </div>
                 <aside class="side">
-                    <div v-if="data.call?.heading" class="card call">
+                    <div v-if="data.call?.heading" id="booking" class="card call">
                         <h2 style="font-size: 22px">{{ data.call.heading }}</h2>
                         <p style="margin-bottom: 16px">{{ data.call.text }}</p>
-                        <a class="btn" href="#form">{{ data.call.button || t('Book a Consultation') }}</a>
+                        <a class="btn" :href="settings.booking_url || '#form'" :target="settings.booking_url ? '_blank' : undefined" :rel="settings.booking_url ? 'noopener' : undefined">{{ data.call.button || t('Book a 30-Min Call') }}</a>
+                        <p v-if="!settings.booking_url" class="fine" style="margin-top: 10px">{{ t('Leave your details in the form and we will send you a time slot.') }}</p>
                     </div>
                     <div v-if="data.after?.heading" class="card">
                         <h2 style="font-size: 22px">{{ data.after.heading }}</h2>

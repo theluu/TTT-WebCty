@@ -27,6 +27,7 @@ abstract class Controller
         $seoOverrides['jsonld'] ??= StructuredData::graph([
             StructuredData::organization(),
             $key === 'home' ? StructuredData::website() : null,
+            $key === 'contact' ? ['@type' => 'ContactPage', 'url' => url()->current(), 'about' => ['@id' => url('/').'#organization']] : null,
             $faqs ? StructuredData::faq($faqs) : null,
         ]);
 

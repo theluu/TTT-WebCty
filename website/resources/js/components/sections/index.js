@@ -17,6 +17,7 @@ import Newsletter from './Newsletter.vue';
 import Offices from './Offices.vue';
 import Process from './Process.vue';
 import ProcessIntro from './ProcessIntro.vue';
+import QuickContact from './QuickContact.vue';
 import Products from './Products.vue';
 import RichText from './RichText.vue';
 import ServicesDetail from './ServicesDetail.vue';
@@ -53,6 +54,7 @@ export const sectionComponents = {
     blog_listing: BlogListing,
     newsletter: Newsletter,
     contact_form: ContactForm,
+    quick_contact: QuickContact,
     rich_text: RichText,
     values: Values,
 };

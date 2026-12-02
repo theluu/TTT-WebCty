@@ -132,7 +132,7 @@ class TranslationBundle
             if (! is_string($text) || $text === '') {
                 continue;
             }
-            $text = self::isHtml($key) ? Html::clean($text) : trim(strip_tags($text));
+            $text = self::isHtml($key) ? Html::clean($text) : trim(html_entity_decode(strip_tags($text), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
             $parts = explode(':', $key);
 
             switch ($parts[0]) {
