@@ -29,6 +29,7 @@ docker compose exec app composer install
 docker compose exec app php artisan key:generate
 docker compose exec app php artisan migrate --seed
 docker compose exec app php artisan db:seed --class=LegacyContentSeeder   # nội dung chuyển từ site cũ
+docker compose exec app php artisan db:seed --class=TranslationSeeder     # bản dịch VI/JA/KO/EN (chạy sau LegacyContentSeeder)
 docker compose exec app php artisan storage:link
 docker compose exec app php artisan app:create-admin you@company.com --name="Tên bạn"
 npm ci && npm run build          # build JS/CSS + SSR bundle
@@ -47,6 +48,15 @@ composer install && npm ci && npm run build
 php artisan migrate --seed && php artisan storage:link
 php artisan serve & php artisan inertia:start-ssr & php artisan queue:work
 ```
+
+## Bản dịch đa ngôn ngữ
+
+`TranslationSeeder` áp dụng các gói dịch trong `database/seeders/data/translations`:
+- `site-{vi,ja,ko}.json`: toàn bộ nội dung trang (section, dịch vụ, sản phẩm, FAQ, văn phòng, menu, SEO…).
+- `posts-{en,ja,ko}.json`: 31 bài viết tiếng Việt đã xuất bản, dịch sang EN/JA/KO.
+
+Seeder chỉ điền các trường còn trống, nên không ghi đè nội dung đã sửa trong admin. Bản dịch do AI tạo, **cần người bản ngữ rà soát** trước khi chạy chính thức.
+Để xuất gói nguồn cho một ngôn ngữ mới: `php artisan app:translations:export ko --scope=site --out=site-ko.json`.
 
 ## Nội dung chuyển từ site cũ (thuanthanhtech.com)
 
